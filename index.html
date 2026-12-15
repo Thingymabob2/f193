@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>F193 Cyber Security Revision</title>
+<meta name="claude:search" content="Revision flashcards and a quick-fire quiz game for OCR Cambridge Advanced National Cyber Security unit F193, Fundamentals of cyber security. Flip cards by topic area, mark what you know, then play a lives-and-streak matching game. Earn XP and packs to collect cyber-themed characters with special abilities, such as 50/50 and shields, and show one on your profile. Sell spare duplicate characters for XP. Fight boss battles with health bars, one per topic plus a final boss. Similar to Quizlet-style study apps with a card-collecting twist.">
+<style>
+:root{--bg:#f6f7fb;--fg:#1b2030;--card:#fff;--ac:#2b6cf0;--ac2:#e8efff;--mu:#5d6679;--ln:#d9deea;--ok:#1a8a4a;--bad:#c93232;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12151d;--fg:#e8ebf4;--card:#1c212e;--ac:#6b9cff;--ac2:#25304d;--mu:#9aa3b8;--ln:#333a4d;--ok:#4cc27d;--bad:#ff7070}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12151d;--fg:#e8ebf4;--card:#1c212e;--ac:#6b9cff;--ac2:#25304d;--mu:#9aa3b8;--ln:#333a4d;--ok:#4cc27d;--bad:#ff7070}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:4px 0 2px}.sub{color:var(--mu);font-size:.9rem;margin:0 0 12px}
+.tabs,.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button{font:inherit;border:1px solid var(--ln);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 14px;cursor:pointer}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.chips button{padding:5px 10px;font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;min-height:220px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;user-select:none}
+.card .t{font-size:.75rem;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.card .q{font-size:1.35rem;font-weight:650}.card .a{font-size:1.05rem}.card .h{font-size:.8rem;color:var(--mu);margin-top:14px}
+.card.back{background:var(--ac2);border-color:var(--ac)}
+.row{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}.row button{flex:1}
+.bar{height:8px;background:var(--ln);border-radius:8px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.stat{display:flex;justify-content:space-between;color:var(--mu);font-size:.9rem}
+.clue{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin:10px 0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.big{font-size:2rem;font-weight:700;text-align:center;margin:10px 0}
+.prof{display:flex;gap:14px;align-items:center;margin:8px 0}
+.av{font-size:2.6rem;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--ac2);border:3px solid var(--ln)}
+.av.r1{border-color:#3b82f6}.av.r2{border-color:#a855f7}.av.r3{border-color:#f5a524}
+.hop{animation:hop .6s}
+@keyframes hop{30%{transform:translateY(-14px) rotate(-8deg)}60%{transform:translateY(0) rotate(6deg)}}
+.say{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;margin:10px 0;font-size:.95rem}
+.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:10px 0}
+.ch{background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:10px;text-align:center;cursor:pointer;font-size:.85rem}
+.ch .em{font-size:2rem}.ch small{color:var(--mu)}
+.ch.r1{border-color:#3b82f6}.ch.r2{border-color:#a855f7}.ch.r3{border-color:#f5a524}.ch.lock{opacity:.5;cursor:default}.ch.eq{background:var(--ac2)}
+button:disabled{opacity:.5;cursor:default}
+.sell{margin-top:6px;padding:3px 8px;font-size:.75rem}
+.bs{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:12px;margin:10px 0;cursor:pointer}
+.bs.done{border-color:var(--ok)}.bs.lock{opacity:.5;cursor:default}.bs.fin{border-color:#f5a524}
+.bem{font-size:2.4rem;width:64px;text-align:center;flex:none}
+.boss{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--bad);border-radius:14px;padding:10px 12px;margin:10px 0}
+.boss.rage{animation:rage .8s infinite alternate}
+@keyframes rage{to{box-shadow:0 0 0 3px var(--bad)}}
+.hpb{height:12px;background:var(--ln);border-radius:8px;overflow:hidden;margin:4px 0}
+.hpb i{display:block;height:100%;background:var(--bad);transition:width .4s}
+@media (prefers-reduced-motion:reduce){.boss.rage,.hop{animation:none}.hpb i{transition:none}}
+
+.acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:.85rem;color:var(--mu)}
+.acct b{color:var(--fg);font-weight:600;word-break:break-all}
+.acct button{padding:5px 12px;font-size:.85rem}
+dialog{border:1px solid var(--ln);border-radius:16px;background:var(--card);color:var(--fg);padding:20px;width:min(380px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{margin:0 0 4px;font-size:1.15rem}
+dialog label{display:block;font-size:.85rem;color:var(--mu);margin:12px 0 4px}
+dialog input{width:100%;box-sizing:border-box;font:inherit;padding:9px 11px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--fg)}
+dialog .dr{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+dialog .pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+dialog .lk{background:none;border:none;color:var(--ac);padding:4px;font-size:.85rem;text-decoration:underline}
+#aerr{color:var(--bad);font-size:.85rem;min-height:1.2em;margin-top:8px}
+#aerr.okm{color:var(--ok)}
+</style>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<main>
+<h1>F193 Fundamentals of Cyber Security</h1>
+<p class="sub">OCR Cambridge Advanced National · exam revision</p>
+<div class="acct" id="acct" hidden></div>
+<div class="tabs"><button id="tf" class="on">Flashcards</button><button id="tg">Breach Defender game</button><button id="tb">Boss battles</button><button id="tp">Profile &amp; packs</button></div>
+<div class="chips" id="chips"></div>
+<div id="app"></div>
+</main>
+<dialog id="adlg">
+<h2 id="atitle">Sign in</h2>
+<div class="sub" style="margin:0">Save your progress and use it on any device.</div>
+<form id="aform" method="dialog" novalidate>
+<label for="aem">Email</label><input id="aem" type="email" autocomplete="email" required>
+<label for="apw">Password (at least 6 characters)</label><input id="apw" type="password" autocomplete="current-password" required minlength="6">
+<div id="aerr" role="alert"></div>
+<div class="dr">
+<button type="submit" class="pri" id="asub">Sign in</button>
+<button type="button" id="agg">Continue with Google</button>
+<button type="button" class="lk" id="asw">New here? Create an account</button>
+<button type="button" class="lk" id="afp">Forgot password?</button>
+<button type="button" class="lk" id="acl">Cancel</button>
+</div>
+</form>
+</dialog>
+<script>
+const TN=["All topics","1 Landscape","2 Vulnerabilities","3 Impact","4 Mitigations","5 Policies & events","6 Job roles"];
+const RAW=`1|Cyber security|Protecting digital systems, networks, devices and data from unauthorised access, damage, theft or disruption.
+1|CIA triad|Confidentiality (only authorised people see data), Integrity (data stays accurate and unaltered), Availability (data and systems usable when needed).
+1|IAAA|Identification (claiming who you are), Authentication (proving it), Authorisation (what you may do), Accountability (actions traced back to you, e.g. logs).
+1|Risk management|Identify threats and vulnerabilities, assess impact and probability, apply mitigations, then review. Limitation: it can’t remove all risk and takes time and money.
+1|Proactive vs reactive mitigation|Proactive acts before an incident (firewall, training). Reactive deals with it afterwards (restoring backups, incident response).
+1|Accidental vs deliberate incident|Accidental is human error, e.g. emailing the wrong person. Deliberate is a planned attack, e.g. ransomware.
+1|Incident types|Destruction, environmental/physical, inaccessibility, information disclosure, modification, theft (finance, identity, industrial or military secrets), unauthorised access/hacking.
+1|Data at rest vs in transit|At rest is stored (disk, cloud). In transit is moving across a network. Both need protecting, e.g. with encryption.
+1|Cloud storage types|Private (one organisation), public (shared provider), hybrid (mix of both), community (shared by organisations with common aims).
+1|White hat hacker|Ethical and authorised. Finds weaknesses so they can be fixed.
+1|Black hat hacker|Malicious and unauthorised. Attacks for personal gain or to cause harm.
+1|Grey hat hacker|Acts without permission but without malicious intent. May report the flaw afterwards.
+1|Script kiddie|Unskilled attacker who uses ready-made tools or scripts, often for thrill.
+1|Hacktivist|Attacks to promote a political or social cause and gain publicity.
+1|Insider|Employee or contractor with legitimate access. Can be accidental or malicious (e.g. revenge).
+1|Nation state actor|Government-backed, well resourced. Motives: espionage, political gain, disruption.
+1|Cyber terrorist|Attacks to cause fear or serious disruption for ideological or political aims.
+1|Phisher vs scammer|Phisher sends fake emails or messages to steal credentials. Scammer tricks victims into handing over money or data (fraud).
+1|Motivations|Accidental, or intentional: espionage, revenge, publicity, fraud, thrill, income generation, political gain.
+2|Vulnerability vectors|Cloud, direct network access, email/social media, removable media, third-party access (suppliers, workers), wireless networks.
+2|Social engineering|Manipulating people (rather than systems) into giving away access or information.
+2|Human-based vulnerabilities|Not following policies, low competency, poor policies, poor screening, poor data habits, malicious employees.
+2|Physical access control weaknesses|Poor door access control, recycled codes, poor monitoring of areas, unnecessary access rights.
+2|Natural disasters|Earthquakes, fire and severe weather can destroy hardware and data. Plan for them, e.g. off-site backups.
+2|Botnet|A network of infected devices controlled remotely, used for DDoS attacks and spam.
+2|DoS vs DDoS|DoS floods a target from one source. DDoS uses many sources (often a botnet), so it’s harder to block.
+2|Man in the middle|Attacker secretly intercepts and possibly alters communication between two parties.
+2|Malware|Malicious software such as viruses, ransomware and spyware.
+2|Malicious spam|Unsolicited bulk email carrying malware or phishing links.
+2|Out-of-date systems|Unpatched software, hardware or firmware has known weaknesses. Lack of supplier support means no more fixes.
+3|Disruption|Financial, information, operational and service disruption, e.g. a website down means lost sales.
+3|Loss|Data availability, financial, identity, integrity, reputation/customer confidence. Effects can be short or long term.
+3|Safety impacts|Personal safety, society, transport systems, utilities/services, financial safety, e.g. an attack on a hospital or power grid.
+4|Air gap|Physically isolating a system from all networks. Very secure, but inconvenient for transferring data.
+4|Anomaly-based system|Learns what normal looks like and flags deviations. Can spot new threats but may give false positives.
+4|Anti-virus vs anti-malware|Anti-virus finds known viruses, usually by signatures. Anti-malware covers a wider range of malicious software.
+4|Encryption|Scrambles data into ciphertext so only key holders can read it. Used at rest and in transit.
+4|Firewall|Hardware or software that filters network traffic using rules.
+4|Separation of duties|Splitting a task between people so no one person can commit fraud or cause errors alone.
+4|Network segregation|Splitting a network (VLAN, physical separation, offline network) to limit how far an attack spreads.
+4|Physical controls|Alarms, biometrics, cable locks, CCTV, locks, RFID, safes, swipe cards.
+4|Two-factor authentication (2FA)|Two different proofs of identity, e.g. password plus a code sent to your phone.
+4|VPN|Creates an encrypted tunnel across a public network, e.g. for remote workers.
+4|Whitelist vs blacklist|Whitelist allows only listed items. Blacklist blocks listed items.
+4|Quantum cryptography|Uses quantum physics for key exchange. Eavesdropping is detectable, but it is costly and still emerging.
+4|Backup|A separate copy of data used to restore it after loss, damage or attack.
+4|Honeypot|A decoy system that lures attackers so their methods can be studied.
+4|IDS vs IPS|IDS detects and alerts. IPS detects and also blocks.
+4|NIDS, HIDS, DIDS|NIDS monitors network traffic. HIDS monitors a single host. DIDS is decentralised, with multiple sensors reporting together.
+4|Vulnerability testing|Scanning or testing systems to find weaknesses before attackers do.
+4|HUMINT vs OSINT|Human intelligence comes from people. Open-source intelligence comes from public sources (news, websites, social media).
+5|Policy|A documented set of rules. Types: AUP, BYOD, credential management, information security, remote working, staff training.
+5|Acceptable Use Policy (AUP)|Sets out what users may and may not do with systems, email and the internet.
+5|BYOD policy|Rules for using personal devices on the organisation’s network and data.
+5|Credential management policy|Rules for creating, storing and changing passwords and other credentials.
+5|Incident report contents|Title and date, target, category, description, type of attacker, vector attacked, method used, effect/impact, responses (internal/external notifications, mitigations), future management (recommendations).
+5|Incident categories|Critical, significant, minor, negligible.
+5|Computer Misuse Act (CMA)|Makes unauthorised access to computers, and unauthorised modification or impairment of them, a criminal offence.
+5|Data Protection Act and UK GDPR|Protect personal data and the rights of individuals. Organisations must handle data lawfully. Non-compliance can mean large fines.
+5|ISO 27001|International standard for an information security management system. Meeting it shows good practice and builds trust.
+6|Cyber security job roles|Computer forensic engineer, cyber security analyst, cyber security officer, IT security compliance analyst, network security engineer, penetration tester.
+6|Penetration tester|Is authorised to attack systems to find weaknesses and reports them so they can be fixed.
+6|Computer forensic engineer|Recovers and analyses digital evidence after an incident.
+6|Communication skills|Verbal, written and non-verbal. Match language to the audience and use questioning to get information. Poor communication raises risk.`;
+const C=RAW.split("\n").map(l=>{const[t,q,a]=l.split("|");return{t:+t,q,a}});
+let tab="f",tp=0,deck=[],i=0,flip=false,known=new Set(),G={};
+const CH=[
+["fiona","🧱","Fiona Firewall",0,"I filter traffic by rules. Nothing gets past me without permission!"],
+["bot","🤖","Bo the Botnet Drone",0,"Beep! I’m one of thousands of infected devices. Together we can run a DDoS."],
+["phil","🎣","Phil the Phisher",0,"Click this link to claim your prize! (Don’t. It’s phishing.)"],
+["honey","🍯","Honey the Honeypot",0,"I’m a decoy. Attackers love me, and I record everything they do."],
+["wendy","🎩","White Hat Wendy",1,"I’m authorised to hack you, so I can help you fix the weak spots first."],
+["ivan","🕵️","Insider Ivan",1,"I already have legitimate access. That’s why separation of duties matters."],
+["tess","🔑","Two-Factor Tess",1,"Password plus a code from your phone. Two different factors, double the protection."],
+["blake","🦹","Black Hat Blake",2,"Unauthorised, malicious, in it for the money. The Computer Misuse Act has my number."],
+["hana","📢","Hana the Hacktivist",2,"I attack for a cause and want publicity. Political gain is my motive."],
+["max","🕸️","Max in the Middle",2,"I secretly sit between two parties and read their messages. Encryption stops me!"],
+["quinn","⚛️","Quantum Quinn",3,"Quantum cryptography makes eavesdropping detectable. Rare, costly, and very cool."],
+["titan","🛡️","CIA Triad Titan",3,"Confidentiality, Integrity, Availability. Defend all three and nothing falls!"]];
+const RN=["Common","Rare","Epic","Legendary"],RW=[60,25,11,4],SV=[15,40,100,250];
+const BOSSES=[
+{id:"b1",e:"🐉",n:"Zero-Day Dragon",t:1,tn:"Nobody has patched my flaws yet. Explain the landscape, if you can!"},
+{id:"b2",e:"🕷️",n:"Exploit Spider",t:2,tn:"Every weakness is a thread in my web."},
+{id:"b3",e:"👹",n:"Disruption Demon",t:3,tn:"I bring down services and shake confidence."},
+{id:"b4",e:"🗿",n:"Patchwork Golem",t:4,tn:"Try to defend against me. I dare you."},
+{id:"b5",e:"🦑",n:"Compliance Kraken",t:5,tn:"My tentacles reach every policy, law and standard."},
+{id:"b6",e:"👻",n:"Skills Gap Wraith",t:6,tn:"Who is qualified to stop me?"},
+{id:"fin",e:"👾",n:"The APT Overlord",t:0,fin:true,tn:"I am patient, persistent and everywhere. Show me everything you know."}];
+const AB={
+fiona:["shield",1,"Firewall Block","Your next wrong answer costs no life (1 use per game)"],
+bot:["skip",2,"Swarm Skip","Skip a question with no penalty (2 uses per game)"],
+phil:["hint",2,"Phish for a Clue","Reveal the first letter of the answer (2 uses per game)"],
+honey:["fifty",1,"Decoy","Remove two wrong options (1 use per game)"],
+wendy:["life",1,"Ethical Boost","Start each game with an extra life"],
+ivan:["streak",1,"Inside Job","A wrong answer won’t reset your streak (1 use per game)"],
+tess:["double",2,"Second Factor","Arm it so your next correct answer scores double (2 uses per game)"],
+blake:["xp",0,"Dark Gains","+50% XP on every correct answer"],
+hana:["double",3,"Loud and Proud","Arm it so your next correct answer scores double (3 uses per game)"],
+max:["hint",3,"Intercept","Reveal the first letter of the answer (3 uses per game)"],
+quinn:["fifty",3,"Quantum Leap","Remove two wrong options (3 uses per game)"],
+titan:["shield",2,"Triad Shield","Your next two wrong answers cost no life (2 uses per game)"]};
+const fresh=()=>({xp:0,prog:0,packs:0,col:{},eq:null,boss:{}});
+let S=fresh();
+try{const v=JSON.parse(localStorage.getItem("f193save"));if(v&&v.col)S=v}catch(e){}
+if(!S.boss)S.boss={};
+let _last=null;
+const _ser=()=>{const {t,...r}=S;return JSON.stringify(r)};
+const badge=()=>{document.getElementById("tp").textContent="Profile & packs"+(S.packs?" 🎁"+S.packs:"")};
+const save=()=>{const j=_ser();if(j!==_last){if(_last!==null)S.t=Date.now();_last=j;try{localStorage.setItem("f193save",JSON.stringify(S))}catch(e){}if(window.cloudSave)window.cloudSave()}badge()};
+const lvl=()=>Math.floor(S.xp/100)+1;
+function addXP(n){S.xp+=n;save()}
+function pick(){let r=Math.random()*100,t=0;for(;t<3;t++){r-=RW[t];if(r<0)break}const p=CH.filter(c=>c[3]===t);return p[Math.floor(Math.random()*p.length)]}
+function openPack(){S.packs--;const got=[pick(),pick(),pick()];got.forEach(c=>{S.col[c[0]]=(S.col[c[0]]||0)+1});if(!S.eq)S.eq=got[0][0];save();drawP(got)}
+function sellDup(id){const c=CH.find(x=>x[0]===id);if(!c||(S.col[id]||0)<2)return 0;S.col[id]--;const g=SV[c[3]];addXP(g);return g}
+function dupXP(){return CH.reduce((t,c)=>t+Math.max(0,(S.col[c[0]]||0)-1)*SV[c[3]],0)}
+function drawP(got,sel,msg){
+ const e=CH.find(c=>c[0]===S.eq),n=Object.keys(S.col).length;
+ app.innerHTML=`<div class="prof"><div class="av ${e?"r"+e[3]:""} ${sel?"hop":""}">${e?e[1]:"❔"}</div><div><b>${e?e[2]:"No character yet"}</b><div class="sub" style="margin:0">Level ${lvl()} · ${S.xp} XP · ${n}/${CH.length} collected</div>${e?`<div class="sub" style="margin:2px 0 0">✨ ${AB[e[0]][2]}: ${AB[e[0]][3]}</div>`:""}</div></div>
+ <div class="bar"><i style="width:${S.xp%100}%"></i></div>
+ <div class="say">${msg?msg:sel?"“"+sel[4]+"”":"Earn a pack for every 5 correct answers in Breach Defender or the boss battles. XP: +10 per correct game answer, +3 per flashcard you master. Spare duplicates can be sold for XP."}</div>
+ ${got?`<div class="pk">${got.map(c=>`<div class="ch r${c[3]}"><div class="em">${c[1]}</div><div>${c[2]}</div><small>${RN[c[3]]}</small></div>`).join("")}</div>`:""}
+ <div class="row"><button id="op" ${S.packs?"":"disabled"}>🎁 Open pack (${S.packs})</button><button id="sa" ${dupXP()?"":"disabled"}>💰 Sell all duplicates (+${dupXP()} XP)</button></div>
+ <h3>Collection</h3><div class="pk">${CH.map(c=>{const k=S.col[c[0]];return k?`<div class="ch r${c[3]} ${c[0]===S.eq?"eq":""}" data-id="${c[0]}"><div class="em">${c[1]}</div><div>${c[2]}</div><small>${RN[c[3]]} ×${k}</small><br><small>✨ ${AB[c[0]][2]}</small>${k>1?`<br><button class="sell" data-sell="${c[0]}">Sell duplicate · +${SV[c[3]]} XP</button>`:""}</div>`:`<div class="ch lock"><div class="em">❔</div><small>${RN[c[3]]}</small></div>`}).join("")}</div>
+ <p class="sub">Tap a character to equip it. Its special ability works in Breach Defender and the boss battles. Duplicates sell for XP: Common 15, Rare 40, Epic 100, Legendary 250 (you always keep one copy). Progress saves in this browser, and to your account across all your devices if you are signed in.</p>`;
+ document.getElementById("op").onclick=openPack;
+ document.getElementById("sa").onclick=()=>{let n=0,t=0;CH.forEach(c=>{let g;while(g=sellDup(c[0])){n++;t+=g}});drawP(null,null,n?`💰 Sold ${n} duplicate${n>1?"s":""} for +${t} XP.`:"")};
+ document.querySelectorAll("[data-sell]").forEach(el=>el.onclick=e=>{e.stopPropagation();const c=CH.find(x=>x[0]===el.dataset.sell),g=sellDup(c[0]);drawP(null,null,g?`💰 Sold a duplicate ${c[2]} for +${g} XP.`:"")});
+ document.querySelectorAll(".ch[data-id]").forEach(el=>el.onclick=()=>{S.eq=el.dataset.id;save();drawP(null,CH.find(c=>c[0]===S.eq))});
+}
+const $=id=>document.getElementById(id),app=$("app");
+const pool=()=>C.filter(c=>!tp||c.t===tp);
+const shuf=a=>{a=[...a];for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
+function chips(){$("chips").innerHTML=TN.map((n,k)=>`<button class="${k===tp?"on":""}" data-k="${k}">${n}</button>`).join("");
+document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{tp=+b.dataset.k;tab==="f"?startF():startG();chips()})}
+function startF(){deck=shuf(pool());i=0;flip=false;known=new Set();drawF()}
+function drawF(){
+ if(!deck.length){app.innerHTML="<p>No cards.</p>";return}
+ const c=deck[i],pct=Math.round(known.size/deck.length*100);
+ app.innerHTML=`<div class="stat"><span>Card ${i+1} of ${deck.length}</span><span>Mastered ${known.size}</span></div><div class="bar"><i style="width:${pct}%"></i></div>
+ <div class="card ${flip?"back":""}" id="cd"><div class="t">${TN[c.t]}</div>${flip?`<div class="a">${c.a}</div>`:`<div class="q">${c.q}</div><div class="h">Tap to reveal</div>`}</div>
+ <div class="row"><button id="ag">Still learning</button><button id="gt">Got it</button></div>
+ <div class="row"><button id="pv">Back</button><button id="sh">Shuffle / reset</button></div>`;
+ $("cd").onclick=()=>{flip=!flip;drawF()};
+ const go=n=>{i=(i+n+deck.length)%deck.length;flip=false;drawF()};
+ $("gt").onclick=()=>{if(!known.has(i))addXP(3);known.add(i);go(1)};$("ag").onclick=()=>{known.delete(i);go(1)};
+ $("pv").onclick=()=>go(-1);$("sh").onclick=startF;
+}
+function startG(){const a=AB[S.eq];G={lives:3+(a&&a[0]==="life"?1:0),score:0,streak:0,best:G.best||0,q:null,done:false,a:a?{t:a[0],n:a[1],nm:a[2]}:null,dbl:false};nextG()}
+function startB(k){const b=BOSSES[k],p=C.filter(c=>!b.t||c.t===b.t),a=AB[S.eq];
+ const hp=b.fin?20:Math.min(10,Math.max(6,p.length));
+ G={lives:(b.fin?5:4)+(a&&a[0]==="life"?1:0),score:0,streak:0,best:G.best||0,q:null,done:false,a:a?{t:a[0],n:a[1],nm:a[2]}:null,dbl:false,queue:[],boss:{...b,k,hp,max:hp,rage:false}};nextB()}
+function nextB(){const B=G.boss,p=C.filter(c=>!B.t||c.t===B.t);
+ if(!G.queue.length)G.queue=shuf(p);
+ const c=G.queue.pop(),d=[...shuf(p.filter(x=>x!==c)),...shuf(C.filter(x=>x!==c&&!p.includes(x)))].slice(0,3);
+ const rev=B.hp*2<=B.max;
+ G.pk=false;G.msg="";G.q={c,o:shuf([c,...d]),ans:false,rev};
+ if(rev&&!B.rage){B.rage=true;G.msg=`😡 ${B.n} is enraged! Now you get the term and must pick the definition.`}
+ drawG()}
+const RWD=b=>b.fin?[300,5,120,2]:[100,2,40,1];
+function bossWin(){const B=G.boss,first=!S.boss[B.id],r=RWD(B),xp=first?r[0]:r[2],pk=first?r[1]:r[3];
+ S.boss[B.id]=(S.boss[B.id]||0)+1;S.packs+=pk;G.rw=`${first?"First victory bonus! ":""}+${xp} XP and ${pk} pack${pk>1?"s":""}.`+(first&&B.fin?" You have beaten every boss!":"");addXP(xp)}
+function drawBoss(){
+ const all=BOSSES.filter(b=>!b.fin).every(b=>S.boss[b.id]);
+ app.innerHTML=`<p class="sub">Each boss has a health bar. Correct answers damage it, and a streak of 3 or more is a critical hit worth double. Wrong answers cost you a life. At half health the boss is enraged and the question flips: you get the term and pick the definition. Your equipped character's ability works here too.</p>`+
+ BOSSES.map((b,k)=>{const lock=b.fin&&!all,w=S.boss[b.id]||0,r=RWD(b),rw=w?r[2]+" XP + "+r[3]+" pack"+(r[3]>1?"s":""):r[0]+" XP + "+r[1]+" packs (first win)";
+  return`<div class="bs ${w?"done":""} ${b.fin?"fin":""} ${lock?"lock":""}" data-k="${k}"><div class="bem">${lock?"🔒":b.e}</div><div><b>${b.n}</b><div class="sub" style="margin:0">${b.fin?"All topics":TN[b.t]} · ${w?"Defeated ×"+w:"Not yet defeated"}</div><div class="sub" style="margin:0">${lock?"Defeat the other six bosses to unlock":"Reward: "+rw}</div></div></div>`}).join("");
+ document.querySelectorAll(".bs").forEach(el=>{const k=+el.dataset.k;if(!(BOSSES[k].fin&&!all))el.onclick=()=>startB(k)})}
+function nextG(){
+ if(G.boss)return nextB();
+ const p=pool();if(p.length<4){app.innerHTML="<p>Pick a bigger topic.</p>";return}
+ const c=p[Math.floor(Math.random()*p.length)];
+ const o=shuf([c,...shuf(p.filter(x=>x!==c)).slice(0,3)]);
+ G.pk=false;G.msg="";G.q={c,o,ans:false};drawG();
+}
+function abRow(ans){const a=G.a;if(!a)return"";
+ if(a.t==="xp"||a.t==="life")return`<div class="sub">✨ ${a.nm} active</div>`;
+ if(a.t==="shield"||a.t==="streak")return`<div class="sub">✨ ${a.nm}: ${a.n} left</div>`;
+ if(ans)return"";
+ const off=a.n<1||(a.t==="double"&&G.dbl);
+ return`<div class="row"><button id="ab" ${off?"disabled":""}>✨ ${a.nm} (${a.n} left)${G.dbl&&a.t==="double"?" · armed":""}</button></div>`}
+function drawG(){
+ if(G.boss&&(G.fin||G.lives<=0)){const B=G.boss,win=B.hp<=0;
+  app.innerHTML=`<div class="big">${win?"Victory!":"Breached!"}</div><div class="bem" style="width:auto;text-align:center">${B.e}</div><p style="text-align:center">${win?`You defeated <b>${B.n}</b>.`:`<b>${B.n}</b> still has ${B.hp} of ${B.max} HP left.`}</p>${win?`<div class="say">${G.rw}</div>`:""}<div class="row"><button id="bb">Back to bosses</button><button id="rb">${win?"Fight again":"Try again"}</button></div>`;
+  $("bb").onclick=drawBoss;$("rb").onclick=()=>startB(B.k);return}
+ if(G.lives<=0){G.best=Math.max(G.best,G.score);
+  app.innerHTML=`<div class="big">Breached!</div><p style="text-align:center">Final score <b>${G.score}</b> · best <b>${G.best}</b></p><div class="row"><button id="rs">Play again</button></div>`;
+  $("rs").onclick=startG;return}
+ const {c,o,ans,rev}=G.q,B=G.boss,an=x=>rev?x.a:x.q;
+ app.innerHTML=`${B?`<div class="boss ${B.rage?"rage":""}"><div class="bem ${G.hit?"hop":""}">${B.e}</div><div style="flex:1"><b>${B.n}</b>${B.rage?" · enraged":""}<div class="hpb"><i style="width:${B.hp/B.max*100}%"></i></div><small class="sub">HP ${B.hp}/${B.max}</small></div></div>`:""}<div class="stat"><span>Lives ${"♥".repeat(G.lives)}</span><span>Score ${G.score} · Streak ${G.streak}</span></div>
+ <div class="stat"><span>Lvl ${lvl()} · ${S.xp%100}/100 XP</span><span>${G.pk?"🎁 Pack earned! Open it in Profile":"Pack in "+(5-S.prog)+" correct"}</span></div>
+ <div class="clue"><div class="t" style="color:var(--mu);font-size:.8rem">${rev?"Which definition matches this term?":"Which term matches this?"}</div>${rev?c.q:c.a}</div>${G.q.hint?`<div class="sub">Hint: starts with “${an(c)[0]}”</div>`:""}${abRow(ans)}
+ ${o.map((x,k)=>`<button class="opt ${ans?(x===c?"ok":(G.pick===k?"no":"")):""}" data-k="${k}" ${ans?"disabled":""}>${an(x)}</button>`).join("")}
+ ${G.msg?`<div class="say">${G.msg}</div>`:""}${ans?`<div class="row"><button id="nx">${B&&B.hp<=0?"Claim victory":G.lives>0?"Next":"See result"}</button></div>`:""}`;
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const k=+b.dataset.k;G.pick=k;G.q.ans=true;G.hit=false;
+  if(o[k]===c){G.streak++;const m=G.dbl?2:1;G.dbl=false;G.score+=(10+Math.min(G.streak,5)*2)*m;addXP(Math.round(10*m*(G.a&&G.a.t==="xp"?1.5:1)));if(++S.prog>=5){S.prog=0;S.packs++;G.pk=true;save()}
+   if(B){const crit=G.streak>=3,d=(crit?2:1)*m;B.hp=Math.max(0,B.hp-d);G.hit=true;G.msg=`⚔️ ${crit?"Critical hit! ":""}You deal ${d} damage to ${B.n}.`;if(B.hp<=0)bossWin()}}
+  else if(G.a&&G.a.t==="shield"&&G.a.n>0){G.a.n--;G.msg="🛡️ "+G.a.nm+" blocked the hit!"}
+  else{G.lives--;if(G.a&&G.a.t==="streak"&&G.a.n>0){G.a.n--;G.msg="✨ "+G.a.nm+" saved your streak!"}else G.streak=0;if(B)G.msg=(G.msg?G.msg+" ":"")+`${B.e} ${B.n} strikes back!`}
+  drawG()});
+ if($("ab"))$("ab").onclick=()=>{const a=G.a;a.n--;
+  if(a.t==="skip")return nextG();
+  if(a.t==="hint")G.q.hint=true;
+  if(a.t==="double")G.dbl=true;
+  if(a.t==="fifty"){const w=shuf(o.filter(x=>x!==c)).slice(0,2);G.q.o=o.filter(x=>!w.includes(x))}
+  drawG()};
+ if(ans)$("nx").onclick=()=>{if(B&&B.hp<=0){G.fin=true;drawG()}else G.lives>0?nextG():drawG()};
+}
+const sw=t=>{tab=t;["tf","tg","tb","tp"].forEach(x=>$(x).className=x==="t"+t?"on":"");$("chips").style.display=t==="p"||t==="b"?"none":"flex";t==="f"?startF():t==="g"?startG():t==="b"?drawBoss():drawP()};
+$("tf").onclick=()=>sw("f");$("tg").onclick=()=>sw("g");$("tb").onclick=()=>sw("b");$("tp").onclick=()=>sw("p");
+
+/* ===== Accounts & cloud sync (Firebase) ===== */
+const FIREBASE_CONFIG={
+ apiKey:"AIzaSyBMvTsl4KSDgHgEsqpPwwqRF98Vfgzs8kE",
+ authDomain:"f193-revision.firebaseapp.com",
+ projectId:"f193-revision",
+ appId:"1:146197249481:web:0dc1f72e22e32e2b603c18"
+};
+(function(){
+ const bar=$("acct"),dlg=$("adlg");
+ const configured=!/PASTE_/.test(FIREBASE_CONFIG.apiKey);
+ if(!configured||typeof firebase==="undefined"){return}
+ firebase.initializeApp(FIREBASE_CONFIG);
+ const auth=firebase.auth(),db=firebase.firestore();
+ const dev=Math.random().toString(36).slice(2);
+ let user=null,ready=false,timer=null,unsub=null,status="",mode="in";
+ const hasProg=s=>!!s&&(s.xp>0||s.packs>0||s.prog>0||Object.keys(s.col||{}).length>0||Object.keys(s.boss||{}).length>0);
+ const lv=s=>Math.floor((s.xp||0)/100)+1;
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const ref=()=>db.collection("saves").doc(user.uid);
+ const owner=()=>{try{return localStorage.getItem("f193owner")||""}catch(e){return""}};
+ const setOwner=v=>{try{localStorage.setItem("f193owner",v)}catch(e){}};
+
+ function drawBar(){
+  bar.hidden=false;
+  if(user){
+   bar.innerHTML=`<span>☁️ Signed in as <b>${esc(user.email||"your account")}</b> · ${status||"Synced"}</span><button id="aout">Sign out</button>`;
+   $("aout").onclick=signOut;
+  }else{
+   bar.innerHTML=`<span>☁️ Guest: progress saves on this device only</span><button id="ain">Sign in / Create account</button>`;
+   $("ain").onclick=()=>openDlg("in");
+  }
+ }
+ function setStatus(t){status=t;if(user)drawBar()}
+
+ function applyData(d){
+  S=Object.assign(fresh(),d);if(!S.boss)S.boss={};
+  _last=_ser();
+  try{localStorage.setItem("f193save",JSON.stringify(S))}catch(e){}
+  badge();
+  if(tab==="p")drawP();else if(tab==="b")drawBoss();
+ }
+ async function push(){
+  if(!user||!ready)return;
+  clearTimeout(timer);timer=null;
+  setStatus("Saving…");
+  try{await ref().set({data:JSON.stringify(S),t:S.t||Date.now(),dev});setStatus("Synced ✓")}
+  catch(e){setStatus("Can’t sync right now. Will retry.")}
+ }
+ window.cloudSave=()=>{if(!user||!ready)return;clearTimeout(timer);timer=setTimeout(push,1200)};
+ window.addEventListener("online",()=>{if(user&&ready)push()});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer)push()});
+ window.addEventListener("pagehide",()=>{if(timer)push()});
+
+ async function onUser(u){
+  if(unsub){unsub();unsub=null}
+  ready=false;
+  if(!u){
+   if(user){S=fresh();_last=_ser();try{localStorage.removeItem("f193save")}catch(e){}setOwner("");user=null;badge();sw(tab)}
+   user=null;drawBar();return;
+  }
+  user=u;status="Loading…";drawBar();
+  try{
+   const snap=await ref().get(),own=owner();
+   if(snap.exists){
+    const c=JSON.parse(snap.data().data);
+    if(own===u.uid){
+     if((S.t||0)>(c.t||0))push_local=true;else applyData(c);
+    }else if(!own&&hasProg(S)&&hasProg(c)){
+     const keepCloud=confirm("Your account already has saved progress (Level "+lv(c)+", "+c.xp+" XP), and this device has guest progress (Level "+lv(S)+", "+S.xp+" XP).\n\nOK = load your account's saved progress.\nCancel = replace your account's progress with this device's.");
+     if(keepCloud)applyData(c);else push_local=true;
+    }else if(!own&&hasProg(S)){push_local=true}
+    else applyData(c);
+   }else{
+    if(own&&own!==u.uid){S=fresh();_last=_ser();badge()}
+    push_local=true;
+   }
+   setOwner(u.uid);ready=true;
+   if(push_local){push_local=false;S.t=S.t||Date.now();await push()}else setStatus("Synced ✓");
+   unsub=ref().onSnapshot(s=>{
+    if(!s.exists||s.metadata.hasPendingWrites)return;
+    const d=s.data();if(d.dev===dev)return;
+    if((d.t||0)>(S.t||0)){try{applyData(JSON.parse(d.data));setStatus("Updated from another device ✓")}catch(e){}}
+   });
+  }catch(e){
+   console.error(e);
+   setStatus("Can’t reach your saved progress. Check your connection and refresh.");
+  }
+ }
+ let push_local=false;
+
+ async function signOut(){
+  if(timer)await push();
+  auth.signOut();
+ }
+
+ /* dialog */
+ const err=(m,ok)=>{const e=$("aerr");e.textContent=m||"";e.className=ok?"okm":""};
+ function openDlg(m){
+  mode=m;$("atitle").textContent=m==="in"?"Sign in":"Create account";
+  $("asub").textContent=m==="in"?"Sign in":"Create account";
+  $("asw").textContent=m==="in"?"New here? Create an account":"Already have an account? Sign in";
+  $("apw").autocomplete=m==="in"?"current-password":"new-password";
+  $("afp").style.display=m==="in"?"":"none";
+  err("");dlg.showModal();
+ }
+ const MSG={
+  "auth/invalid-email":"That email address doesn’t look right.",
+  "auth/missing-password":"Please enter a password.",
+  "auth/weak-password":"Password must be at least 6 characters.",
+  "auth/email-already-in-use":"An account with that email already exists. Try signing in.",
+  "auth/invalid-credential":"Email or password is incorrect.",
+  "auth/wrong-password":"Email or password is incorrect.",
+  "auth/user-not-found":"Email or password is incorrect.",
+  "auth/too-many-requests":"Too many attempts. Please wait a few minutes and try again.",
+  "auth/network-request-failed":"No connection. Check your internet and try again.",
+  "auth/operation-not-allowed":"This sign-in method isn’t switched on yet in Firebase.",
+  "auth/unauthorized-domain":"This website’s address isn’t added to Firebase’s authorised domains yet."
+ };
+ const fail=e=>{if(e&&(e.code==="auth/popup-closed-by-user"||e.code==="auth/cancelled-popup-request"))return;err(MSG[e&&e.code]||"Something went wrong. Please try again.")};
+ $("aform").addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  const em=$("aem").value.trim(),pw=$("apw").value;
+  if(!em||!pw){err("Enter your email and password.");return}
+  $("asub").disabled=true;err("");
+  try{
+   if(mode==="in")await auth.signInWithEmailAndPassword(em,pw);
+   else await auth.createUserWithEmailAndPassword(em,pw);
+   dlg.close();$("apw").value="";
+  }catch(e){fail(e)}
+  $("asub").disabled=false;
+ });
+ $("agg").onclick=async()=>{
+  err("");
+  try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());dlg.close()}catch(e){fail(e)}
+ };
+ $("asw").onclick=()=>openDlg(mode==="in"?"up":"in");
+ $("acl").onclick=()=>dlg.close();
+ $("afp").onclick=async()=>{
+  const em=$("aem").value.trim();
+  if(!em){err("Type your email above first, then press Forgot password.");return}
+  try{await auth.sendPasswordResetEmail(em);err("Password reset email sent. Check your inbox (and spam).",true)}catch(e){fail(e)}
+ };
+ drawBar();
+ auth.onAuthStateChanged(onUser);
+})();
+chips();startF();save();
+</script>
+</body>
+</html>
