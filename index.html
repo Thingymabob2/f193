@@ -51,6 +51,7 @@ button:disabled{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){.boss.rage,.hop{animation:none}.hpb i{transition:none}}
 
 .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:.85rem;color:var(--mu)}
+.acct[hidden]{display:none}
 .acct b{color:var(--fg);font-weight:600;word-break:break-all}
 .acct button{padding:5px 12px;font-size:.85rem}
 dialog{border:1px solid var(--ln);border-radius:16px;background:var(--card);color:var(--fg);padding:20px;width:min(380px,92vw)}
@@ -64,9 +65,9 @@ dialog .lk{background:none;border:none;color:var(--ac);padding:4px;font-size:.85
 #aerr{color:var(--bad);font-size:.85rem;min-height:1.2em;margin-top:8px}
 #aerr.okm{color:var(--ok)}
 </style>
-<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 </head>
 <body>
 <main>
