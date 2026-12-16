@@ -87,13 +87,16 @@ dialog .lk{background:none;border:none;color:var(--ac);padding:4px;font-size:.85
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b6cf0">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <main>
 <h1>F193 Fundamentals of Cyber Security</h1>
-<p class="sub">OCR Cambridge Advanced National · exam revision</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px"><p class="sub" style="margin:0">OCR Cambridge Advanced National · exam revision</p><button id="mus" style="padding:4px 10px;font-size:.8rem">🎵 Music: off</button></div>
 <div class="acct" id="acct" hidden></div>
-<div class="tabs"><button id="tf" class="on">Flashcards</button><button id="tg">Breach Defender game</button><button id="tb">Boss battles</button><button id="tp">Profile &amp; packs</button><button id="th">Phishing 🎣</button><button id="ta">Battle ⚔️</button></div>
+<div class="tabs"><button id="tf" class="on">Flashcards</button><button id="tg">Breach Defender game</button><button id="tb">Boss battles</button><button id="tp">Profile &amp; packs</button><button id="th">Phishing 🎣</button><button id="ta">Battle ⚔️</button><button id="te">Exam 📝</button><button id="tr">Progress 📊 ⭐</button></div>
 <div class="chips" id="chips"></div>
 <div id="app"></div>
 </main>
@@ -281,13 +284,13 @@ const PK=[["std","📦","Standard Pack",100,[60,25,11,4],null,"3 Cyberlings. Com
 ["def","🛡️","Defenders Pack",150,[55,28,13,4],1,"3 defenders and security tools."],
 ["rare","💎","Rare Pack",250,[0,65,28,7],null,"3 Cyberlings, all Rare or better."],
 ["elite","👑","Elite Pack",600,[0,0,70,30],null,"3 Cyberlings, all Epic or Legendary."]];
-const fresh=()=>({xp:0,prog:0,packs:0,col:{},eq:null,boss:{},fish:{},coins:0,teams:[[],[],[]],tm:0,arena:{},story:0});
+const fresh=()=>({xp:0,prog:0,packs:0,col:{},eq:null,boss:{},fish:{},coins:0,teams:[[],[],[]],tm:0,arena:{},story:0,st:{},day:{d:"",k:0,p:0,done:false},streak:{n:0,l:""},ex:[],rod:0,bait:{l:0,g:0}});
 let S=fresh();
 try{const v=JSON.parse(localStorage.getItem("f193save"));if(v&&v.col)S=v}catch(e){}
-if(!S.boss)S.boss={};if(!S.fish)S.fish={};if(S.coins===undefined)S.coins=S.xp>0?100:0;if(!S.teams)S.teams=[[],[],[]];if(!S.arena)S.arena={};S.tm=S.tm||0;S.story=S.story||0;
+if(!S.boss)S.boss={};if(!S.fish)S.fish={};if(S.coins===undefined)S.coins=S.xp>0?100:0;if(!S.teams)S.teams=[[],[],[]];if(!S.arena)S.arena={};S.tm=S.tm||0;S.story=S.story||0;if(!S.st)S.st={};if(!S.day)S.day={d:"",k:0,p:0,done:false};if(!S.streak)S.streak={n:0,l:""};if(!S.ex)S.ex=[];S.rod=S.rod||0;if(!S.bait)S.bait={l:0,g:0};
 let _last=null;
 const _ser=()=>{const {t,...r}=S;return JSON.stringify(r)};
-const badge=()=>{document.getElementById("tp").textContent="Profile & packs"+(S.packs?" 🎁"+S.packs:"")};
+const badge=()=>{document.getElementById("tp").textContent="Profile & packs"+(S.packs?" 🎁"+S.packs:"");const r=document.getElementById("tr");if(r)r.textContent="Progress 📊"+(S.day&&S.day.d===today()&&S.day.done?"":" ⭐")};
 const save=()=>{const j=_ser();if(j!==_last){if(_last!==null)S.t=Date.now();_last=j;try{localStorage.setItem("f193save",JSON.stringify(S))}catch(e){}if(window.cloudSave)window.cloudSave()}badge()};
 const lvl=()=>Math.floor(S.xp/100)+1;
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},3800)}
@@ -323,7 +326,7 @@ const $=id=>document.getElementById(id),app=$("app");
 const pool=()=>C.filter(c=>!tp||c.t===tp);
 const shuf=a=>{a=[...a];for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
 function chips(){$("chips").innerHTML=TN.map((n,k)=>`<button class="${k===tp?"on":""}" data-k="${k}">${n}</button>`).join("");
-document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{tp=+b.dataset.k;tab==="f"?startF():tab==="h"?fishHome():tab==="a"?arenaHome():startG();chips()})}
+document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{tp=+b.dataset.k;tab==="f"?startF():tab==="h"?fishHome():tab==="a"?arenaHome():tab==="e"?examHome():startG();chips()})}
 function startF(){deck=shuf(pool());i=0;flip=false;known=new Set();drawF()}
 function drawF(){
  if(!deck.length){app.innerHTML="<p>No cards.</p>";return}
@@ -334,7 +337,7 @@ function drawF(){
  <div class="row"><button id="pv">Back</button><button id="sh">Shuffle / reset</button></div>`;
  $("cd").onclick=()=>{flip=!flip;drawF()};
  const go=n=>{i=(i+n+deck.length)%deck.length;flip=false;drawF()};
- $("gt").onclick=()=>{if(!known.has(i)){addXP(3);addC(1)}known.add(i);go(1)};$("ag").onclick=()=>{known.delete(i);go(1)};
+ $("gt").onclick=()=>{rec(deck[i].q,true);if(!known.has(i)){addXP(3);addC(1)}known.add(i);go(1)};$("ag").onclick=()=>{rec(deck[i].q,false);known.delete(i);go(1)};
  $("pv").onclick=()=>go(-1);$("sh").onclick=startF;
 }
 function startG(){const a=AB[S.eq];G={lives:3+(a&&a[0]==="life"?1:0),score:0,streak:0,best:G.best||0,q:null,done:false,a:a?{t:a[0],n:a[1],nm:a[2]}:null,dbl:false};nextG()}
@@ -384,7 +387,7 @@ function drawG(){
  ${o.map((x,k)=>`<button class="opt ${ans?(x===c?"ok":(G.pick===k?"no":"")):""}" data-k="${k}" ${ans?"disabled":""}>${an(x)}</button>`).join("")}
  ${G.msg?`<div class="say">${G.msg}</div>`:""}${ans?`<div class="row"><button id="nx">${B&&B.hp<=0?"Claim victory":G.lives>0?"Next":"See result"}</button></div>`:""}`;
  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
-  const k=+b.dataset.k;G.pick=k;G.q.ans=true;G.hit=false;
+  const k=+b.dataset.k;G.pick=k;G.q.ans=true;G.hit=false;rec(c.q,o[k]===c);
   if(o[k]===c){G.streak++;const m=G.dbl?2:1;G.dbl=false;G.score+=(10+Math.min(G.streak,5)*2)*m;addC(2*m);addXP(Math.round(10*m*(G.a&&G.a.t==="xp"?1.5:1)));if(++S.prog>=5){S.prog=0;S.packs++;G.pk=true;save()}
    if(B){const crit=G.streak>=3,d=(crit?2:1)*m;B.hp=Math.max(0,B.hp-d);G.hit=true;G.msg=`⚔️ ${crit?"Critical hit! ":""}You deal ${d} damage to ${B.n}.`;if(B.hp<=0)bossWin()}}
   else if(G.a&&G.a.t==="shield"&&G.a.n>0){G.a.n--;G.msg="🛡️ "+G.a.nm+" blocked the hit!"}
@@ -420,21 +423,31 @@ const FS=[
 ["dolph","🐬","Pentest Dolphin",6,1,"Authorised to poke around so the weaknesses get fixed."],
 ["orca","🐳","Analyst Orca",6,2,"I watch the logs, spot the anomaly and raise the alarm."]];
 const FD=[[3,45,3],[5,60,3],[7,75,3],[10,110,3]],FX=[30,60,120,250],FC=[15,30,60,150];
-let P=null,W=null;
-const stopP=()=>{if(P){clearInterval(P.iv);clearTimeout(P.to)}P=null;if(W)clearTimeout(W.to);W=null};
-function fishHome(){stopP();
+let P=null,W=null,X=null;
+const stopP=()=>{if(P){clearInterval(P.iv);clearTimeout(P.to)}P=null;if(W)clearTimeout(W.to);W=null;if(X)clearInterval(X.iv);X=null};
+const ROD=[["Basic Rod",0,0,0],["Carbon Rod",250,10,1],["Titanium Rod",600,20,1],["Quantum Rod",1200,30,2]],BT={l:["Shiny Lure",30,[35,35,22,8]],g:["Golden Bait",100,[0,40,40,20]]};
+let bt="";
+function fishHome(msg){stopP();const rd=ROD[S.rod],nx=ROD[S.rod+1];
  app.innerHTML=`<div class="wt"><span class="bob">🎣</span></div>
  <p class="sub">Fishing in: <b>${TN[tp]}</b>. Each topic has its own fish, and “All topics” covers the whole sea. Hook a bite, then answer questions before time runs out or the line snaps. Rarer fish need more correct answers. Every correct answer earns XP and Cache, and every 5 earn a free pack. The fish stays a mystery until you land it!</p>
- <div class="row"><button id="fc" class="on">🎣 Cast line</button><button id="ft">🐠 Phish Tank (${Object.keys(S.fish).length}/${FS.length})</button></div>`;
- $("fc").onclick=cast;$("ft").onclick=tank}
-function cast(){stopP();P={};
+ <div class="stat"><span>🎣 ${rd[0]}: +${rd[2]}s, +${rd[3]} line</span><span>💾 ${S.coins} Cache</span></div>${msg?`<div class="say">${msg}</div>`:""}
+ <div class="row"><button id="fc" class="on">🎣 Cast line</button><button id="ft">🐠 Phish Tank (${Object.keys(S.fish).length}/${FS.length})</button></div>
+ <h3>Tackle shop</h3><div class="row">${nx?`<button id="ru">⬆️ ${nx[0]} (+${nx[2]}s, +${nx[3]} line) · 💾 ${nx[1]}</button>`:"<button disabled>Best rod owned!</button>"}</div>
+ <div class="row">${Object.keys(BT).map(k=>`<button data-b="${k}">Buy ${BT[k][0]} · 💾 ${BT[k][1]} (you have ${S.bait[k]})</button>`).join("")}</div>
+ <div class="row">${[["","No bait"],["l","Use Shiny Lure"],["g","Use Golden Bait"]].map(x=>`<button data-u="${x[0]}" class="${bt===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>
+ <div class="sub">Bait is used up on your next cast and improves your odds of rarer fish. Better rods give more time and more spare line.</div>`;
+ $("fc").onclick=cast;$("ft").onclick=()=>tank();
+ if(nx)$("ru").onclick=()=>{if(S.coins<nx[1])return fishHome("Not enough Cache for the "+nx[0]+".");S.coins-=nx[1];S.rod++;save();fishHome("Upgraded to the "+nx[0]+"!")};
+ document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;if(S.coins<BT[k][1])return fishHome("Not enough Cache.");S.coins-=BT[k][1];S.bait[k]++;save();fishHome("Bought "+BT[k][0]+".")});
+ document.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{bt=b.dataset.u;fishHome()})}
+function cast(){stopP();let w=null;if(bt&&S.bait[bt]>0){S.bait[bt]--;w=BT[bt][2];save()}P={w};
  app.innerHTML=`<div class="wt"><span class="bob">🎣</span></div><div class="say">Line cast. Waiting for a bite…</div>`;
  P.to=setTimeout(()=>{if(!P)return;
   app.innerHTML=`<div class="wt"><span class="bite">🎣</span></div><div class="say">❗ Something is biting!</div><div class="row"><button id="hk" class="on">Hook it!</button></div>`;
   $("hk").onclick=hook},1200+Math.random()*2300)}
-function fishPick(){const a=FS.filter(f=>!tp||f[3]===tp);let r=Math.random()*a.reduce((t,f)=>t+RW[f[4]],0);for(const f of a){r-=RW[f[4]];if(r<0)return f}return a[0]}
-function hook(){const f=fishPick(),d=FD[f[4]];
- P={f,need:d[0],left:d[1],strikes:d[2],ok:0,bad:0,end:Date.now()+d[1]*1000,q:[],lock:false,pk:0};
+function fishPick(w){w=w||RW;const a=FS.filter(f=>!tp||f[3]===tp);let r=Math.random()*a.reduce((t,f)=>t+w[f[4]],0);for(const f of a){r-=w[f[4]];if(r<0)return f}return a[0]}
+function hook(){const f=fishPick(P&&P.w),d=FD[f[4]],rd=ROD[S.rod];
+ P={f,need:d[0],left:d[1]+rd[2],strikes:d[2]+rd[3],ok:0,bad:0,end:Date.now()+(d[1]+rd[2])*1000,q:[],lock:false,pk:0};
  P.iv=setInterval(tick,250);nextQ()}
 function nextQ(){const p=pool();if(!P.q.length)P.q=shuf(p);
  const c=P.q.pop(),d=[...shuf(p.filter(x=>x!==c)),...shuf(C.filter(x=>x!==c&&!p.includes(x)))].slice(0,3);
@@ -449,13 +462,13 @@ function tick(){if(!P||!P.iv)return;const r=P.end-Date.now(),t=$("ptx"),b=$("pbr
  if(t)t.textContent=Math.max(0,Math.ceil(r/1000))+"s";
  if(b){b.style.width=Math.max(0,r/(P.left*10))+"%";b.style.background=r<P.left*250?"var(--bad)":""}
  if(r<=0)endFish(false,"Time ran out!")}
-function answer(k){if(!P||P.lock)return;P.lock=true;const {c,o}=P.cur,right=o[k]===c;
+function answer(k){if(!P||P.lock)return;P.lock=true;const {c,o}=P.cur,right=o[k]===c;rec(c.q,right);
  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(o[j]===c)b.classList.add("ok");else if(j===k)b.classList.add("no")});
  if(right){P.ok++;addXP(5);addC(1);if(++S.prog>=5){S.prog=0;S.packs++;P.pk++;save()}}else P.bad++;
  const over=P.ok>=P.need||P.bad>=P.strikes;if(over){clearInterval(P.iv);P.iv=0}
  P.to=setTimeout(()=>{if(!P)return;over?endFish(P.ok>=P.need,"The line snapped!"):nextQ()},right?600:1400)}
 function endFish(win,why){const {f,ok,need,pk}=P,r=f[4],first=win&&!S.fish[f[0]];stopP();
- if(win){S.fish[f[0]]=(S.fish[f[0]]||0)+1;addC(FC[r]);addXP(FX[r])}
+ if(win){S.fish[f[0]]=(S.fish[f[0]]||0)+1;dq("fish",1);addC(FC[r]);addXP(FX[r])}
  const pks=pk?`<br>🎁 You also earned ${pk} free pack${pk>1?"s":""}. Open ${pk>1?"them":"it"} in Profile.`:"";
  app.innerHTML=(win?`<div class="big">${first?"✨ New catch! ✨":"Caught!"}</div><div class="av r${r} hop" style="width:120px;height:120px;font-size:4rem;margin:8px auto">${f[1]}</div><div class="big" style="margin:0">${f[2]}</div><p style="text-align:center">${RN[r]} · ${TN[f[3]]}</p><div class="say">“${f[5]}”<br>+${FX[r]} XP · +${FC[r]} Cache${first?" · added to your Phish Tank":""}${pks}</div>`
  :`<div class="big">It got away!</div><div class="av" style="width:120px;height:120px;font-size:4rem;margin:8px auto">❓</div><p style="text-align:center">${why} You reeled in ${ok} of ${need} but never got a good look at it. It will bite again, so keep trying.</p>${pks?`<div class="say">${pks}</div>`:""}`)
@@ -530,7 +543,7 @@ function eHit(f){const m=W.me[W.a],n=W.en[W.e];
 function tEnd(L,slow){let over=0;const m=W.me[W.a];
  if(m.hp<=0){L+=" 💀 "+m.c[2]+" fainted!";const j=W.me.findIndex(x=>x.hp>0);if(j<0)over=1;else{W.a=j;W.st=0;L+=" "+W.me[j].c[2]+" steps in."}}
  W.log=L;drawB(true);W.to=setTimeout(over?()=>bfin(false):bq,over?1400:slow?2100:1500)}
-function bans(k){if(!W||W.lock)return;W.lock=true;W.sel=k;W.fe=W.fp=false;const {c,o}=W.cur,m=W.me[W.a],n=W.en[W.e],ok=o[k]===c;let L="";W.n++;
+function bans(k){if(!W||W.lock)return;W.lock=true;W.sel=k;W.fe=W.fp=false;const {c,o}=W.cur,m=W.me[W.a],n=W.en[W.e],ok=o[k]===c;let L="";W.n++;rec(c.q,ok);
  if(ok){W.ok++;W.st++;addXP(3);if(++S.prog>=5){S.prog=0;S.packs++;save()}
   if(W.arm&&W.ch>=3){const mv=mvOf(m.c);W.arm=false;W.ch=0;L="✨ "+m.c[2]+" uses "+AB[m.c[0]][2]+"! ";
    if(!m.c[5]){if(mv.k==="surge")W.buf+=.2;if(mv.k==="stun")W.stun=2;L+=hitE(mv.v)}
@@ -545,7 +558,7 @@ function bans(k){if(!W||W.lock)return;W.lock=true;W.sel=k;W.fe=W.fp=false;const 
  tEnd(L,!ok)}
 function bsw(k){if(!W||W.lock||W.me[k].hp<=0||k===W.a)return;W.lock=true;W.fe=W.fp=false;const o=W.me[W.a];W.a=k;W.st=0;
  tEnd("🔄 "+o.c[2]+" swaps out for "+W.me[k].c[2]+"."+eHit(1),false)}
-function bfin(win){if(W.sc!==undefined){const x=W;stopP();return storyEnd(win,x)}const d=W.d,r=AR[d],first=win&&!S.arena[d],ok=W.ok,n=W.n,pk=first?r[2]:0;stopP();
+function bfin(win){if(win)dq("battle",1);if(W.sc!==undefined){const x=W;stopP();return storyEnd(win,x)}const d=W.d,r=AR[d],first=win&&!S.arena[d],ok=W.ok,n=W.n,pk=first?r[2]:0;stopP();
  if(win){S.arena[d]=(S.arena[d]||0)+1;S.packs+=pk;addC(r[0]);addXP(r[1])}else addC(10);
  app.innerHTML=`<div class="big">${win?"Victory! 🏆":"Defeated"}</div><div class="say">${win?`+${r[0]} Cache and +${r[1]} XP${pk?` and ${pk} free pack${pk>1?"s":""} for your first win`:""}.`:"Your team ran out of health. +10 Cache for trying."}<br>You answered ${ok} of ${n} questions correctly.</div>
  <div class="row"><button id="ag" class="on">Battle again</button><button id="bk">Back to arena</button></div>`;
@@ -593,8 +606,86 @@ function storyEnd(win,x){const c=STORY[x.sc],first=win&&S.story<=x.sc;
  const rw=first?`+${c.r[0]} Cache, +${c.r[1]} XP and ${c.r[2]} free pack${c.r[2]>1?"s":""}`:"+15 Cache";
  if(first){S.story=x.sc+1;S.packs+=c.r[2];addC(c.r[0]);addXP(c.r[1])}else addC(15);
  scene(c.out,c.l+" · "+c.t,()=>{app.innerHTML=`<div class="big">${x.sc===6&&first?"🏆 Story complete! 🏆":"Chapter cleared! 🎉"}</div><div class="say">${rw}.<br>You answered ${x.ok} of ${x.n} questions correctly.</div><div class="row">${x.sc<6?`<button id="nc" class="on">Next chapter ▶</button>`:""}<button id="bk">Back to story</button></div>`;if($("nc"))$("nc").onclick=()=>storyStart(x.sc+1);$("bk").onclick=storyHome})}
-const sw=t=>{stopP();tab=t;["tf","tg","tb","tp","th","ta"].forEach(x=>$(x).className=x==="t"+t?"on":"");$("chips").style.display=t==="p"||t==="b"?"none":"flex";t==="f"?startF():t==="g"?startG():t==="b"?drawBoss():t==="h"?fishHome():t==="a"?arenaHome():drawP()};
-$("tf").onclick=()=>sw("f");$("tg").onclick=()=>sw("g");$("tb").onclick=()=>sw("b");$("tp").onclick=()=>sw("p");$("th").onclick=()=>sw("h");$("ta").onclick=()=>sw("a");
+/* ===== Stats, daily challenge, exam, settings, music ===== */
+const today=()=>new Date().toLocaleDateString("en-CA");
+const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.toLocaleDateString("en-CA")};
+const DK=[["correct","Answer 20 questions correctly in any mode",20],["fish","Catch 2 fish in Phishing",2],["battle","Win 2 battles (Arena or Story)",2]];
+function dayCheck(){const d=today();if(S.day.d!==d)S.day={d,k:Math.floor(Date.parse(d)/864e5)%3,p:0,done:false};
+ if(S.streak.l!==d)S.streak={n:S.streak.l===yest()?S.streak.n+1:1,l:d}}
+function dq(kind,n){dayCheck();if(S.day.done||DK[S.day.k][0]!==kind)return;S.day.p+=n;
+ if(S.day.p>=DK[S.day.k][2]){S.day.done=true;const b=60+10*Math.min(S.streak.n,7);S.coins+=b;S.packs++;toast("⭐ Daily challenge complete! +"+b+" Cache and a free pack")}}
+function rec(k,ok){dayCheck();const a=S.st[k]||(S.st[k]=[0,0]);a[ok?0:1]++;if(ok)dq("correct",1);save()}
+const wk=k=>{const a=S.st[k]||[0,0];return(a[1]+1)/(a[0]+a[1]+2)};
+const SRAW=`1|A hospital employee emails patient records to the wrong person by mistake. How should this incident be classified?|Accidental information disclosure|Deliberate theft by a hacktivist|A DDoS attack|A nation state attack
+1|A teenager downloads a ready-made hacking tool and uses it on a school website for fun. What type of attacker is this?|Script kiddie|Nation state actor|Hacktivist|Insider
+2|Hundreds of infected devices are controlled remotely and flood a website with traffic. What is this?|A DDoS attack using a botnet|A man in the middle attack|Social engineering|A honeypot
+2|A caller pretends to be IT support and talks an employee into revealing their password. Which vulnerability is being exploited?|A human weakness through social engineering|An out-of-date operating system|Unpatched firmware|An insecure wireless network
+3|A ransomware attack takes a company’s website offline for three days. Which impact is described most directly?|Disruption to operations and services|Gain in customer confidence|Improved availability|No impact on finances
+3|An attack on a city’s power grid leaves hospitals without electricity. What type of impact is this?|A safety impact on society and utilities|Loss of reputation only|Identity loss|A minor inconvenience
+4|A firm wants staff working from home to connect securely over public Wi-Fi. Which control is most suitable?|A VPN|A honeypot|An air gap|A blacklist
+4|A company wants a decoy system to study how attackers behave. What should it use?|A honeypot|A firewall|Two-factor authentication|Separation of duties
+5|An employee uses their own laptop for work. Which policy sets the rules for this?|BYOD policy|Incident report|Credential management policy|Remote working policy
+5|An attacker gets into a computer without permission but changes nothing. Which law has been broken?|Computer Misuse Act|Data Protection Act|Copyright, Designs and Patents Act|Health and Safety at Work Act
+6|After a breach, who recovers and analyses the digital evidence?|Computer forensic engineer|Penetration tester|Network security engineer|IT security compliance analyst
+6|Who is authorised to attack a company’s systems to find weaknesses so they can be fixed?|Penetration tester|Black hat hacker|Insider|Computer forensic engineer`;
+const SC=SRAW.split("\n").map(l=>{const[t,q,a,...d]=l.split("|");return{t:+t,q,a,d,s:1}});
+function wpick(list,n){const out=[],pl=[...list];while(out.length<n&&pl.length){const w=pl.map(c=>.05+wk(c.q)**2),t=w.reduce((x,y)=>x+y,0);let r=Math.random()*t,i=0;for(;i<pl.length-1;i++){r-=w[i];if(r<0)break}out.push(pl.splice(i,1)[0])}return out}
+function mkQ(c){if(c.s)return{k:c.q,t:c.t,x:c.q,ask:"Choose the best answer.",o:shuf([c.a,...c.d]),a:c.a};
+ const rev=Math.random()<.5,f=x=>rev?x.a:x.q,d=[...shuf(C.filter(x=>x.t===c.t&&x!==c)),...shuf(C.filter(x=>x.t!==c.t))].slice(0,3);
+ return{k:c.q,t:c.t,x:rev?c.q:c.a,ask:rev?"Which of the following best describes this term?":"Which term is described by this statement?",o:shuf([c,...d].map(f)),a:f(c)}}
+function examHome(){stopP();
+ app.innerHTML=`<p class="sub">Exam-style practice: multiple choice with scenario questions, no feedback until the end, and one countdown for the whole paper (40 seconds per question). Topic: <b>${TN[tp]}</b> (change it with the chips above).</p>
+ <div class="row">${[10,20,40].map(n=>`<button data-n="${n}">📝 ${n} questions · ${Math.ceil(n*40/60)} min</button>`).join("")}</div>
+ <div class="row"><button id="wk">🎯 Weak spots practice (15 questions from the cards you get wrong most)</button></div>
+ ${S.ex.length?`<h3>Recent exams</h3>${S.ex.slice(-5).reverse().map(e=>`<div class="stat"><span>${e[0]} · ${TN[e[3]]}</span><span>${e[1]}/${e[2]} (${Math.round(e[1]/e[2]*100)}%)</span></div>`).join("")}`:""}`;
+ document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>examStart(+b.dataset.n));$("wk").onclick=()=>examStart(15,true)}
+function examStart(n,weak){const src=[...C.filter(c=>!tp||c.t===tp),...SC.filter(c=>!tp||c.t===tp)],seen=src.filter(c=>S.st[c.q]);
+ const L=weak?wpick(seen.length>=n?seen:src,n):shuf(src).slice(0,n);
+ X={q:L.map(mkQ),i:0,a:[],end:Date.now()+L.length*40000,iv:setInterval(xtick,500)};drawX()}
+function xtick(){if(!X)return;const r=Math.max(0,X.end-Date.now()),t=$("xt"),b=$("xb");
+ if(t)t.textContent=Math.floor(r/60000)+":"+String(Math.floor(r/1000)%60).padStart(2,"0");if(b)b.style.width=r/(X.q.length*400)+"%";if(r<=0)xend()}
+function drawX(){const q=X.q[X.i],a=X.a[X.i];
+ app.innerHTML=`<div class="stat"><span>Question ${X.i+1} of ${X.q.length}</span><span>⏱ <b id="xt"></b></span></div><div class="bar"><i id="xb" style="width:100%"></i></div>
+ <div class="clue"><div class="t" style="color:var(--mu);font-size:.8rem">${TN[q.t]}</div><b>${q.x}</b><div class="sub" style="margin:6px 0 0">${q.ask}</div></div>
+ ${q.o.map((x,k)=>`<button class="opt ${a===x?"on":""}" data-k="${k}">${x}</button>`).join("")}
+ <div class="row"><button id="xp" ${X.i?"":"disabled"}>◀ Previous</button><button id="xn" class="on">${X.i+1<X.q.length?"Next ▶":"Finish exam"}</button></div>`;
+ xtick();document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{X.a[X.i]=q.o[+b.dataset.k];drawX()});
+ $("xp").onclick=()=>{X.i--;drawX()};$("xn").onclick=()=>{X.i+1<X.q.length?(X.i++,drawX()):xend()}}
+function xend(){const x=X;if(!x)return;stopP();const per={};let ok=0;
+ x.q.forEach((q,i)=>{const a=x.a[i],g=a===q.a;if(a!==undefined)rec(q.k,g);if(g)ok++;const p=per[q.t]||(per[q.t]=[0,0]);p[1]++;if(g)p[0]++});
+ const n=x.q.length,pc=Math.round(ok/n*100),cache=ok*2+(pc>=70?20:0);S.ex=[...S.ex,[today(),ok,n,tp]].slice(-10);addC(cache);addXP(ok*2);
+ const rv=x.q.map((q,i)=>x.a[i]===q.a?"":`<div class="clue"><div class="sub" style="margin:0">${TN[q.t]}</div><b>${q.x}</b><div style="margin-top:6px">${x.a[i]===undefined?"Not answered":"❌ You said: "+x.a[i]}</div><div style="color:var(--ok)">✅ ${q.a}</div></div>`).join("");
+ app.innerHTML=`<div class="big">${pc}%</div><p style="text-align:center"><b>${ok} of ${n}</b> · ${pc>=85?"Excellent!":pc>=70?"Good work!":pc>=50?"Getting there.":"Keep revising."}</p>
+ <div class="say">+${cache} Cache, +${ok*2} XP<br>${Object.keys(per).sort().map(t=>TN[t]+": "+per[t][0]+"/"+per[t][1]).join("<br>")}</div>
+ <h3>Review</h3>${rv||"<p class='sub'>Perfect score, nothing to review!</p>"}<div class="row"><button id="ag" class="on">New exam</button></div>`;$("ag").onclick=examHome}
+function progHome(){stopP();dayCheck();save();const d=S.day,k=DK[d.k];
+ const rows=[1,2,3,4,5,6].map(t=>{let r=0,w=0;C.filter(c=>c.t===t).forEach(c=>{const a=S.st[c.q];if(a){r+=a[0];w+=a[1]}});const n=r+w;return`<div class="stat"><span>${TN[t]}</span><span>${n?Math.round(r/n*100)+"% · "+n+" answered":"no data yet"}</span></div><div class="bar"><i style="width:${n?r/n*100:0}%"></i></div>`}).join("");
+ const weak=[...C,...SC].filter(c=>{const a=S.st[c.q];return a&&a[0]+a[1]>=2}).sort((x,y)=>wk(y.q)-wk(x.q)).slice(0,6);
+ app.innerHTML=`<h3>⭐ Today’s challenge</h3><div class="say"><b>${k[1]}</b><br>${d.done?"✅ Complete! Come back tomorrow for a new one.":"Progress: "+d.p+"/"+k[2]+" · reward +"+(60+10*Math.min(S.streak.n,7))+" Cache and a free pack"}<br>🔥 Streak: ${S.streak.n} day${S.streak.n===1?"":"s"}. Play every day for a bigger reward (up to 7 days).</div>
+ <h3>📊 Accuracy by topic</h3>${rows}
+ <h3>🎯 Weakest cards</h3>${weak.length?weak.map(c=>{const a=S.st[c.q];return`<div class="clue"><b>${c.q}</b><div class="sub" style="margin:2px 0 0">${TN[c.t]} · ${Math.round(a[0]/(a[0]+a[1])*100)}% right (${a[0]+a[1]} answers)</div></div>`}).join("")+`<div class="row"><button id="pw" class="on">🎯 Practise weak spots</button></div>`:"<p class='sub'>Answer a few questions in any mode and your weakest cards will appear here.</p>"}
+ <h3>⚙️ Settings</h3><div class="row"><button id="pm">🎵 Music: off</button>${mA?`<button id="pb">Back to built-in music</button>`:""}</div>
+ <p class="sub">Built-in music is an original loop made in your browser. You can also play a music file from your own device (it stays on your device and isn’t uploaded): <input type="file" id="pf" accept="audio/*"></p>
+ <div class="row">${window.dp?`<button id="pi">📲 Install as an app</button>`:""}</div>
+ <p class="sub">To install: in Chrome or Edge use the install icon in the address bar or the menu. On iPhone or iPad, tap Share then “Add to Home Screen”. On Android, open the browser menu and tap “Install app”.</p>`;
+ mlab();if($("pw"))$("pw").onclick=()=>{tp=0;chips();examStart(15,true)};
+ $("pm").onclick=()=>music(!mOn);$("pf").onchange=e=>mFile(e.target.files[0]);if($("pb"))$("pb").onclick=()=>{if(mA){mA.pause();mA=null}music(true);progHome()};
+ if($("pi"))$("pi").onclick=()=>{window.dp.prompt();window.dp=null}}
+/* music: original generated loop, or the player's own file */
+let AC=null,MG=null,mi=null,mOn=false,mA=null;
+const mf=m=>440*Math.pow(2,(m-69)/12),CHD=[[57,0,3,7],[53,0,4,7],[48,0,4,7],[55,0,4,7]],PAT=[0,1,2,3,2,1,2,3];
+function blip(f,t,d,ty,v){const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.02)}
+function mStart(){if(mA){mA.play().catch(()=>{});return}
+ AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(!MG){MG=AC.createGain();MG.gain.value=.1;MG.connect(AC.destination)}AC.resume();let st=0,t=AC.currentTime+.1;
+ mi=setInterval(()=>{while(t<AC.currentTime+.5){const c=CHD[Math.floor(st/8)%4],i=st%8,n=[c[1],c[2],c[3],c[1]+12][PAT[i]];blip(mf(c[0]+12+n),t,.22,"square",.35);if(i%4===0)blip(mf(c[0]-12),t,.45,"triangle",.9);t+=.2679;st++}},120)}
+function mlab(){["mus","pm"].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=mOn?"🎵 Music: on":"🎵 Music: off"})}
+function music(on){mOn=on;if(on)mStart();else{clearInterval(mi);mi=null;if(mA)mA.pause()}mlab()}
+function mFile(f){if(!f)return;if(mA){mA.pause();URL.revokeObjectURL(mA.src)}clearInterval(mi);mi=null;mA=new Audio(URL.createObjectURL(f));mA.loop=true;mA.volume=.5;mOn=true;mA.play().catch(()=>{});mlab();progHome()}
+document.getElementById("mus").onclick=()=>music(!mOn);
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.dp=e});
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+const sw=t=>{stopP();tab=t;["tf","tg","tb","tp","th","ta","te","tr"].forEach(x=>$(x).className=x==="t"+t?"on":"");$("chips").style.display=t==="p"||t==="b"||t==="r"?"none":"flex";t==="f"?startF():t==="g"?startG():t==="b"?drawBoss():t==="h"?fishHome():t==="a"?arenaHome():t==="e"?examHome():t==="r"?progHome():drawP()};
+$("tf").onclick=()=>sw("f");$("tg").onclick=()=>sw("g");$("tb").onclick=()=>sw("b");$("tp").onclick=()=>sw("p");$("th").onclick=()=>sw("h");$("ta").onclick=()=>sw("a");$("te").onclick=()=>sw("e");$("tr").onclick=()=>sw("r");
 
 /* ===== Accounts & cloud sync (Firebase) ===== */
 const FIREBASE_CONFIG={
