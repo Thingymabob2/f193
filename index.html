@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>F193 Cyber Security Revision</title>
-<meta name="claude:search" content="Revision flashcards and a quick-fire quiz game for OCR Cambridge Advanced National Cyber Security unit F193, Fundamentals of cyber security. Flip cards by topic area, mark what you know, then play a lives-and-streak matching game. Earn XP and packs to collect cyber-themed Cyberlings with special abilities, such as 50/50 and shields, and show one on your profile. Sell spare duplicate Cyberlings for Cache. Fight boss battles with health bars, one per topic plus a final boss. A phishing-themed fishing minigame with a Cache currency and a pack shop. Cast a line, hook a cyber-themed fish, then answer questions before time runs out or the line snaps, and collect catches in a Phish Tank. Turn-based team battles let you build teams of up to three collectible Cyberlings with attack and defence special moves. Similar to Quizlet-style study apps with a card-collecting twist.">
+<meta name="claude:search" content="Revision flashcards and a quick-fire quiz game for OCR Cambridge Advanced National Cyber Security unit F193, Fundamentals of cyber security. Flip cards by topic area, mark what you know, then play a lives-and-streak matching game. Earn XP and packs to collect cyber-themed Cyberlings with special abilities, such as 50/50 and shields, and show one on your profile. Sell spare duplicate Cyberlings for Cache. Fight boss battles with health bars, one per topic plus a final boss. A phishing-themed fishing minigame with a Cache currency and a pack shop. Cast a line, hook a cyber-themed fish, then answer questions before time runs out or the line snaps, and collect catches in a Phish Tank. A story campaign with cutscenes and turn-based team battles let you build teams of up to three collectible Cyberlings, each linked to a revision topic, with attack and defence special moves. Similar to Quizlet-style study apps with a card-collecting twist.">
 <style>
 :root{--bg:#f6f7fb;--fg:#1b2030;--card:#fff;--ac:#2b6cf0;--ac2:#e8efff;--mu:#5d6679;--ln:#d9deea;--ok:#1a8a4a;--bad:#c93232;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12151d;--fg:#e8ebf4;--card:#1c212e;--ac:#6b9cff;--ac2:#25304d;--mu:#9aa3b8;--ln:#333a4d;--ok:#4cc27d;--bad:#ff7070}}
@@ -55,6 +55,20 @@ button:disabled{opacity:.5;cursor:default}
 .bob{animation:bob 1.6s ease-in-out infinite}.bite{animation:bite .35s infinite}
 @keyframes bob{50%{transform:translateY(8px)}}@keyframes bite{50%{transform:translateY(20px)}}
 @media (prefers-reduced-motion:reduce){.bob,.bite{animation:none}}
+.pk.u{grid-auto-rows:1fr}.pk.u .ch{min-height:175px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.fld{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px;border-radius:16px;border:2px solid var(--ln);background:linear-gradient(#cfe8ff 0 52%,#9bd39f 52%);min-height:250px}
+.fb{background:rgba(255,255,255,.93);border:2px solid #1b2030;border-radius:12px;padding:6px 10px;font-size:.8rem;align-self:start;color:#1b2030}
+.fb small{color:#4a5368;display:block}
+.sp{font-size:3.4rem;line-height:1;align-self:center;justify-self:center;transition:opacity .4s,transform .4s}
+.sp.p{font-size:4.4rem}.sp.out{opacity:.12;transform:translateY(24px)}
+.shk{animation:shk .45s}@keyframes shk{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.hpt{height:8px;background:#d9deea;border-radius:8px;overflow:hidden;margin:3px 0}.hpt i{display:block;height:100%;transition:width .5s,background .5s}
+.lg{min-height:2.7em;margin:8px 0 4px;font-size:.92rem}
+.qb{background:var(--card);border:2px solid var(--fg);border-radius:12px;padding:12px;margin:6px 0}
+.act{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.act button{padding:8px 4px;font-size:.85rem}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ans .opt{margin:0}
+@media (max-width:520px){.ans{grid-template-columns:1fr}.sp.p{font-size:3.6rem}}
+@media (prefers-reduced-motion:reduce){.shk{animation:none}}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#fff;padding:10px 16px;border-radius:12px;z-index:9;max-width:90vw;text-align:center}#toast[hidden]{display:none}
 .acct[hidden]{display:none}
 .acct b{color:var(--fg);font-weight:600;word-break:break-all}
@@ -231,18 +245,46 @@ penny:["streak",3,"Authorised Test","A wrong answer won’t reset your streak (3
 felix:["hint",4,"Digital Evidence","Reveal the first letter of the answer (4 uses per game)"],
 zara:["double",4,"Exploit Chain","Arm it so your next correct answer scores double (4 uses per game)"],
 isla:["shield",3,"ISO Audit","Your next three wrong answers cost no life (3 uses per game)"]});
-const DEF=new Set(["fiona","honey","wendy","tess","quinn","titan","patch","backup","iris","vera","penny","felix","isla"]);
+CH.push(
+["olly","🕰️","Olly the Out-of-Date",1,"My software hasn’t been updated in years. Attackers love me."],
+["pete","🚪","Pete the Propped Door",1,"Poor physical access control: someone left me open again."],
+["dan","📉","Downtime Dan",1,"The service is down, the customers are leaving and sales have stopped."],
+["gideon","🌑","Grid-Down Gideon",3,"I take down transport, utilities and hospitals. Safety impacts are no joke."],
+["alice","📋","AUP Alice",0,"I set out what users may and may not do on our systems."],
+["ben","📱","BYOD Ben",0,"Bring your own device, but read the policy first."],
+["dee","🔏","Data Protection Dee",1,"UK GDPR protects personal data and the rights of individuals."],
+["cleo","🗣️","Communicator Cleo",0,"I match my language to the audience. Poor communication raises risk."],
+["anya","📊","Analyst Anya",0,"I watch the logs for anything unusual."],
+["colin","✅","Compliance Colin",1,"I check that everyone follows the rules."],
+["chandra","👔","Cyber Chief Chandra",3,"I lead the whole security team. Every role matters."]);
+Object.assign(AB,{
+olly:["fifty",1,"Legacy Loophole","Remove two wrong options (1 use per game)"],
+pete:["skip",2,"Tailgate","Skip a question with no penalty (2 uses per game)"],
+dan:["double",2,"Outage","Arm it so your next correct answer scores double (2 uses per game)"],
+gideon:["fifty",3,"Total Blackout","Remove two wrong options (3 uses per game)"],
+alice:["shield",1,"Rule Book","Your next wrong answer costs no life (1 use per game)"],
+ben:["hint",2,"Device Check","Reveal the first letter of the answer (2 uses per game)"],
+dee:["life",1,"Lawful Basis","Start each game with an extra life"],
+cleo:["hint",2,"Clear Message","Reveal the first letter of the answer (2 uses per game)"],
+anya:["fifty",1,"Log Check","Remove two wrong options (1 use per game)"],
+colin:["streak",2,"Audit Trail","A wrong answer won’t reset your streak (2 uses per game)"],
+chandra:["streak",5,"Steady Leadership","A wrong answer won’t reset your streak (5 uses per game)"]});
+const DEF=new Set(["fiona","honey","tess","quinn","titan","patch","backup","iris","vera","isla","alice","ben","dee","cleo","anya","colin","chandra"]);
 CH.forEach(c=>c[5]=DEF.has(c[0])?1:0);
 const CHS=[...CH].sort((a,b)=>a[3]-b[3]||a[5]-b[5]);
+const TYN=["","Landscape","Vulnerability","Impact","Mitigation","Policy","Job role"],TYE=["","🌐","🕳️","💥","🔒","📜","💼"];
+const TYP={fiona:4,bot:2,phil:1,honey:4,wendy:6,ivan:1,tess:4,blake:1,hana:3,max:2,quinn:4,titan:1,spam:1,worm:3,patch:2,backup:3,kai:1,iris:4,vera:5,scar:3,nadia:5,penny:4,felix:6,zara:2,isla:5,olly:2,pete:2,dan:3,gideon:3,alice:5,ben:5,dee:5,cleo:6,anya:6,colin:6,chandra:6};
+CH.forEach(c=>c[6]=TYP[c[0]]);
+const tb=c=>TYE[c[6]]+" "+TYN[c[6]];
 const PK=[["std","📦","Standard Pack",100,[60,25,11,4],null,"3 Cyberlings. Common up to Legendary."],
 ["atk","🦹","Attackers Pack",150,[55,28,13,4],0,"3 threat actors and attackers."],
 ["def","🛡️","Defenders Pack",150,[55,28,13,4],1,"3 defenders and security tools."],
 ["rare","💎","Rare Pack",250,[0,65,28,7],null,"3 Cyberlings, all Rare or better."],
 ["elite","👑","Elite Pack",600,[0,0,70,30],null,"3 Cyberlings, all Epic or Legendary."]];
-const fresh=()=>({xp:0,prog:0,packs:0,col:{},eq:null,boss:{},fish:{},coins:0,teams:[[],[],[]],tm:0,arena:{}});
+const fresh=()=>({xp:0,prog:0,packs:0,col:{},eq:null,boss:{},fish:{},coins:0,teams:[[],[],[]],tm:0,arena:{},story:0});
 let S=fresh();
 try{const v=JSON.parse(localStorage.getItem("f193save"));if(v&&v.col)S=v}catch(e){}
-if(!S.boss)S.boss={};if(!S.fish)S.fish={};if(S.coins===undefined)S.coins=S.xp>0?100:0;if(!S.teams)S.teams=[[],[],[]];if(!S.arena)S.arena={};S.tm=S.tm||0;
+if(!S.boss)S.boss={};if(!S.fish)S.fish={};if(S.coins===undefined)S.coins=S.xp>0?100:0;if(!S.teams)S.teams=[[],[],[]];if(!S.arena)S.arena={};S.tm=S.tm||0;S.story=S.story||0;
 let _last=null;
 const _ser=()=>{const {t,...r}=S;return JSON.stringify(r)};
 const badge=()=>{document.getElementById("tp").textContent="Profile & packs"+(S.packs?" 🎁"+S.packs:"")};
@@ -269,7 +311,7 @@ function drawP(got,sel,msg){
  ${got?`<div class="pk">${got.map(c=>`<div class="ch r${c[3]}"><div class="em">${c[1]}</div><div>${c[2]}</div><small>${RN[c[3]]}</small></div>`).join("")}</div>`:""}
  <div class="row"><button id="op" ${S.packs?"":"disabled"}>🎁 Open free pack (${S.packs})</button><button id="sa" ${dupC()?"":"disabled"}>💰 Sell all duplicates (+${dupC()} Cache)</button></div>
  <h3>Pack shop</h3>${PK.map(p=>`<div class="bs ${S.coins<p[3]?"lock":""}" data-pk="${p[0]}"><div class="bem">${p[1]}</div><div><b>${p[2]}</b> · 💾 ${p[3]}<div class="sub" style="margin:0">${p[6]}</div></div></div>`).join("")}
- <h3>Collection</h3><div class="pk">${CHS.map(c=>{const k=S.col[c[0]];return k?`<div class="ch r${c[3]} ${c[0]===S.eq?"eq":""}" data-id="${c[0]}"><div class="em">${c[1]}</div><div>${c[2]}</div><small>${RN[c[3]]} ×${k}</small><br><small>${c[5]?"🛡️ Defender":"🦹 Attacker"} · ✨ ${AB[c[0]][2]}</small>${k>1?`<br><button class="sell" data-sell="${c[0]}">Sell duplicate · +${SV[c[3]]} Cache</button>`:""}</div>`:`<div class="ch lock"><div class="em">❔</div><small>${RN[c[3]]} · ${c[5]?"Defender":"Attacker"}</small></div>`}).join("")}</div>
+ <h3>Collection</h3>${RN.map((rn,t)=>`<h4 style="margin:14px 0 2px">${rn}</h4><div class="pk u">${CHS.filter(c=>c[3]===t).map(c=>{const k=S.col[c[0]];return k?`<div class="ch r${c[3]} ${c[0]===S.eq?"eq":""}" data-id="${c[0]}"><div class="em">${c[1]}</div><div>${c[2]}</div><small>×${k} · ${c[5]?"🛡️ Defender":"🦹 Attacker"}</small><small>${tb(c)}</small><small>✨ ${AB[c[0]][2]}</small>${k>1?`<button class="sell" data-sell="${c[0]}">Sell duplicate · +${SV[c[3]]} Cache</button>`:""}</div>`:`<div class="ch lock"><div class="em">❔</div><small>${c[5]?"Defender":"Attacker"} · ${tb(c)}</small></div>`}).join("")}</div>`).join("")}
  <p class="sub">Tap a Cyberling to equip it. Its special ability works in Breach Defender and the boss battles. Duplicates sell for Cache: Common 10, Rare 25, Epic 60, Legendary 150 (you always keep one copy). Progress saves in this browser, and to your account across all your devices if you are signed in.</p>`;
  document.getElementById("op").onclick=()=>openPack();
  document.getElementById("sa").onclick=()=>{let n=0,t=0;CH.forEach(c=>{let g;while(g=sellDup(c[0])){n++;t+=g}});drawP(null,null,n?`💰 Sold ${n} duplicate${n>1?"s":""} for +${t} Cache.`:"")};
@@ -423,7 +465,7 @@ const fd=()=>FS.reduce((t,f)=>t+Math.max(0,(S.fish[f[0]]||0)-1)*SV[f[4]],0);
 function sellFish(id){const f=FS.find(x=>x[0]===id);if(!f||(S.fish[id]||0)<2)return 0;S.fish[id]--;addC(SV[f[4]]);return SV[f[4]]}
 function tank(msg){stopP();
  app.innerHTML=`<div class="row"><button id="bk">← Back to fishing</button><button id="sf" ${fd()?"":"disabled"}>💰 Sell all duplicates (+${fd()} Cache)</button></div><h3>Phish Tank · ${Object.keys(S.fish).length}/${FS.length}</h3>${msg?`<div class="say">${msg}</div>`:""}
- <div class="pk">${FS.map(f=>{const k=S.fish[f[0]];return k?`<div class="ch r${f[4]}"><div class="em">${f[1]}</div><div>${f[2]}</div><small>${RN[f[4]]} ×${k}</small><br><small>${TN[f[3]]}</small><div class="sub" style="margin:4px 0 0">${f[5]}</div>${k>1?`<button class="sell" data-sf="${f[0]}">Sell duplicate · +${SV[f[4]]} Cache</button>`:""}</div>`:`<div class="ch lock"><div class="em">❔</div><small>${RN[f[4]]} · ${TN[f[3]]}</small></div>`}).join("")}</div>`;
+ <div class="pk u">${FS.map(f=>{const k=S.fish[f[0]];return k?`<div class="ch r${f[4]}"><div class="em">${f[1]}</div><div>${f[2]}</div><small>${RN[f[4]]} ×${k}</small><br><small>${TN[f[3]]}</small><div class="sub" style="margin:4px 0 0">${f[5]}</div>${k>1?`<button class="sell" data-sf="${f[0]}">Sell duplicate · +${SV[f[4]]} Cache</button>`:""}</div>`:`<div class="ch lock"><div class="em">❔</div><small>${RN[f[4]]} · ${TN[f[3]]}</small></div>`}).join("")}</div>`;
  $("bk").onclick=fishHome;
  $("sf").onclick=()=>{let n=0,t=0;FS.forEach(f=>{let g;while(g=sellFish(f[0])){n++;t+=g}});tank(n?`💰 Sold ${n} duplicate${n>1?"s":""} for +${t} Cache.`:"")};
  document.querySelectorAll("[data-sf]").forEach(el=>el.onclick=()=>{const g=sellFish(el.dataset.sf);tank(g?`💰 Sold a duplicate for +${g} Cache.`:"")})}
@@ -436,58 +478,64 @@ const MD={stun:v=>`Hits ×${v.toFixed(1)} and stuns the enemy for its next 2 att
 const own=()=>S.teams[S.tm].map(id=>CH.find(c=>c[0]===id)).filter(Boolean);
 function arenaHome(){stopP();const t=own();
  app.innerHTML=`<div class="wt">${t.length?t.map(c=>c[1]).join(" "):"⚔️"}</div>
- <p class="sub">Battle with a team of up to 3 Cyberlings. Each turn, choose Attack or your special move, then answer the question. A correct answer makes your move work, and a wrong answer makes it fail so the enemy hits back harder. Three correct answers charge your special. Attackers have strike moves, and Defenders have guard, heal and stat-boost moves. Questions come from the topic chosen above.</p>
+ <div class="bs fin" id="sty"><div class="bem">📖</div><div><b>Story Mode: Netropolis</b><div class="sub" style="margin:0">${S.story>=7?"Complete! Replay any chapter.":"Chapter "+(S.story+1)+" of 7 awaits"} · cutscenes, battles and a final showdown</div></div></div>
+ <p class="sub">Battle with a team of up to 3 Cyberlings. Choose Attack or your special move, then answer the question. A correct answer makes your move work, and a wrong answer makes it fail so the enemy hits back harder. Three correct answers charge your special. Attackers have strike moves, and Defenders have guard, heal and stat-boost moves.<br><b>⭐ Focus:</b> every Cyberling is linked to a topic. When a question comes from your active Cyberling’s topic, it deals +40% damage, so a team covering different topics gets Focus more often.</p>
  <div class="row"><button id="et">🧩 Team ${S.tm+1}: ${t.length?t.map(c=>c[2]).join(", "):"empty (tap to build)"}</button></div>
  ${[["🌱","Rookie Cup","Mostly Common enemies"],["🔥","Pro League","A mix of rarities"],["👑","Champion’s Arena","Epic and Legendary enemies"]].map((x,d)=>`<div class="bs ${t.length?"":"lock"}" data-d="${d}"><div class="bem">${x[0]}</div><div><b>${x[1]}</b><div class="sub" style="margin:0">${x[2]} · Won ×${S.arena[d]||0}</div><div class="sub" style="margin:0">Win: +${AR[d][0]} Cache, +${AR[d][1]} XP${S.arena[d]?"":", +"+AR[d][2]+" free pack (first win)"}</div></div></div>`).join("")}`;
- $("et").onclick=()=>teamsView();
+ $("et").onclick=()=>teamsView();$("sty").onclick=storyHome;
  document.querySelectorAll("[data-d]").forEach(el=>el.onclick=()=>t.length?startBattle(+el.dataset.d):teamsView("Add at least one Cyberling to your team first."))}
 function teamsView(msg){const T=S.teams[S.tm],ow=CHS.filter(c=>S.col[c[0]]);
  app.innerHTML=`<div class="row"><button id="bk">← Back</button><button id="au">✨ Auto-pick my best</button></div>
  <div class="row">${[0,1,2].map(i=>`<button data-tm="${i}" class="${i===S.tm?"on":""}">Team ${i+1}</button>`).join("")}</div>
- <h3>Team ${S.tm+1} (sent out in this order)</h3>${msg?`<div class="say">${msg}</div>`:""}
- <div class="pk">${[0,1,2].map(k=>{const c=CH.find(x=>x[0]===T[k]);return c?`<div class="ch r${c[3]}" data-rm="${k}"><div class="em">${c[1]}</div><div>${c[2]}</div><small>${c[5]?"🛡️":"🦹"} HP ${BHP(c)} · ATK ${BATK(c)}</small><br><small>Tap to remove</small></div>`:`<div class="ch lock"><div class="em">➕</div><small>Empty slot</small></div>`}).join("")}</div>
- <h3>Your Cyberlings</h3><div class="pk">${ow.length?ow.map(c=>{const m=mvOf(c);return`<div class="ch r${c[3]} ${T.includes(c[0])?"eq":""}" data-ad="${c[0]}"><div class="em">${c[1]}</div><div>${c[2]}</div><small>${RN[c[3]]} · ${c[5]?"🛡️ Defender":"🦹 Attacker"}</small><br><small>HP ${BHP(c)} · ATK ${BATK(c)}</small><br><small>✨ ${AB[c[0]][2]}: ${MD[m.k](m.v)}</small></div>`}).join(""):"<p class='sub'>Open some packs in Profile first.</p>"}</div>`;
+ <h3>Team ${S.tm+1} (sent out in this order)</h3><div class="sub" style="margin:0">Topics covered for ⭐ Focus: ${T.map(id=>TYE[CH.find(x=>x[0]===id)[6]]).join(" ")||"none yet"}</div>${msg?`<div class="say">${msg}</div>`:""}
+ <div class="pk">${[0,1,2].map(k=>{const c=CH.find(x=>x[0]===T[k]);return c?`<div class="ch r${c[3]}" data-rm="${k}"><div class="em">${c[1]}</div><div>${c[2]}</div><small>${c[5]?"🛡️":"🦹"} ${tb(c)} · HP ${BHP(c)} · ATK ${BATK(c)}</small><br><small>Tap to remove</small></div>`:`<div class="ch lock"><div class="em">➕</div><small>Empty slot</small></div>`}).join("")}</div>
+ <h3>Your Cyberlings</h3><div class="pk u">${ow.length?ow.map(c=>{const m=mvOf(c);return`<div class="ch r${c[3]} ${T.includes(c[0])?"eq":""}" data-ad="${c[0]}"><div class="em">${c[1]}</div><div>${c[2]}</div><small>${RN[c[3]]} · ${c[5]?"🛡️ Defender":"🦹 Attacker"}</small><br><small>${tb(c)} · HP ${BHP(c)} · ATK ${BATK(c)}</small><br><small>✨ ${AB[c[0]][2]}: ${MD[m.k](m.v)}</small></div>`}).join(""):"<p class='sub'>Open some packs in Profile first.</p>"}</div>`;
  $("bk").onclick=arenaHome;
  $("au").onclick=()=>{S.teams[S.tm]=[...ow].sort((a,b)=>b[3]-a[3]).slice(0,3).map(c=>c[0]);save();teamsView("Picked your three rarest.")};
  document.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{S.tm=+b.dataset.tm;save();teamsView()});
  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{T.splice(+b.dataset.rm,1);save();teamsView()});
  document.querySelectorAll("[data-ad]").forEach(b=>b.onclick=()=>{const id=b.dataset.ad;if(T.includes(id))T.splice(T.indexOf(id),1);else if(T.length<3)T.push(id);else return teamsView("That team is full. Tap a member to remove them first.");save();teamsView()})}
-function startBattle(d){const t=own();if(!t.length)return teamsView("Add at least one Cyberling to your team first.");
- const w=[[70,25,5,0],[40,35,20,5],[5,20,40,35]][d],mk=c=>({c,hp:BHP(c),max:BHP(c)});
- W={d,me:t.map(mk),en:[pick(w),pick(w),pick(w)].map(mk),a:0,e:0,buf:1,fort:0,guard:0,stun:0,ch:0,arm:false,st:0,ok:0,n:0,sel:null,lock:false,q:[],log:""};
+function startBattle(d,o){const t=own();if(!t.length)return teamsView("Add at least one Cyberling to your team first.");
+ const w=[[70,25,5,0],[40,35,20,5],[5,20,40,35]][d||0],mk=c=>({c,hp:BHP(c),max:BHP(c)}),en=o?o.en.map(id=>CH.find(c=>c[0]===id)):[pick(w),pick(w),pick(w)];
+ W={d,sc:o&&o.sc,dm:o?o.dm:[.9,1,1.5][d],me:t.map(mk),en:en.map(mk),a:0,e:0,buf:1,fort:0,guard:0,stun:0,ch:0,arm:false,st:0,ok:0,n:0,sel:null,lock:false,q:[],log:"",tm:false,fe:false,fp:false};
  W.log="A wild "+W.en[0].c[2]+" appears! Go, "+W.me[0].c[2]+"!";bq()}
 function bq(){const p=pool();if(!W.q.length)W.q=shuf(p);
  const c=W.q.pop(),d=[...shuf(p.filter(x=>x!==c)),...shuf(C.filter(x=>x!==c&&!p.includes(x)))].slice(0,3);
- W.cur={c,rev:Math.random()<.25,o:shuf([c,...d])};W.lock=false;W.sel=null;drawB()}
-const hb=(x,c)=>`<div class="hpb"><i style="width:${x.hp/x.max*100}%;background:${c}"></i></div><small class="sub">HP ${x.hp}/${x.max}</small>`;
-function drawB(done){const m=W.me[W.a],n=W.en[W.e],mv=mvOf(m.c),{c,rev,o}=W.cur,an=x=>rev?x.a:x.q,rdy=W.ch>=3;
- app.innerHTML=`<div class="boss"><div class="bem">${n.c[1]}</div><div style="flex:1"><b>${n.c[2]}</b> · ${RN[n.c[3]]} · ${n.c[5]?"🛡️":"🦹"} <small class="sub">(${W.e+1}/${W.en.length})</small>${W.stun>0?" 💫":""}${hb(n,"var(--bad)")}</div></div>
- <div class="boss" style="border-color:var(--ok)"><div class="bem">${m.c[1]}</div><div style="flex:1"><b>${m.c[2]}</b> · ${RN[m.c[3]]}${W.buf>1?" · ⚔️ +"+Math.round((W.buf-1)*100)+"%":""}${W.guard?" · 🛡️×"+W.guard:""}${W.fort?" · 🧱×"+W.fort:""}${hb(m,"var(--ok)")}</div></div>
- <div class="row">${W.me.map((x,k)=>`<button class="sell" data-sw="${k}" ${x.hp<=0||k===W.a||done?"disabled":""}>${x.c[1]} ${x.hp}/${x.max}</button>`).join("")}</div>
- <div class="row"><button id="mA" class="${W.arm?"":"on"}" ${done?"disabled":""}>⚔️ Attack</button><button id="mS" class="${W.arm?"on":""}" ${rdy&&!done?"":"disabled"}>✨ ${AB[m.c[0]][2]} ${rdy?"(ready)":"("+W.ch+"/3)"}</button></div>
- <div class="sub">✨ ${MD[mv.k](mv.v)}. Tap a team member above to switch (costs your turn).</div>
- ${W.log?`<div class="say">${W.log}</div>`:""}
- <div class="clue"><div class="t" style="color:var(--mu);font-size:.8rem">${rev?"Which definition matches this term?":"Which term matches this?"}</div>${rev?c.q:c.a}</div>
- ${o.map((x,k)=>`<button class="opt ${done&&W.sel!==null?(x===c?"ok":(W.sel===k?"no":"")):""}" data-k="${k}" ${done?"disabled":""}>${an(x)}</button>`).join("")}`;
+ W.cur={c,rev:Math.random()<.25,o:shuf([c,...d])};W.lock=false;W.sel=null;W.tm=false;W.fe=W.fp=false;drawB()}
+const hc=x=>x.hp/x.max>.5?"#2fa65a":x.hp/x.max>.2?"#f5a524":"#e04848";
+const hp=x=>`<div class="hpt"><i style="width:${x.hp/x.max*100}%;background:${hc(x)}"></i></div>`;
+function drawB(done){const m=W.me[W.a],n=W.en[W.e],mv=mvOf(m.c),{c,rev,o}=W.cur,an=x=>rev?x.a:x.q,rdy=W.ch>=3,foc=m.c[6]===c.t;
+ app.innerHTML=`<div class="fld">
+ <div class="fb"><b>${n.c[2]}</b><small>${RN[n.c[3]]} · ${tb(n.c)} · ${W.e+1}/${W.en.length}</small>${hp(n)}<small>HP ${n.hp}/${n.max}${W.stun>0?" · 💫 stunned":""}</small></div>
+ <div class="sp ${W.fe?"shk":""} ${n.hp<=0?"out":""}">${n.c[1]}</div>
+ <div class="sp p ${W.fp?"shk":""} ${m.hp<=0?"out":""}">${m.c[1]}</div>
+ <div class="fb"><b>${m.c[2]}</b><small>${RN[m.c[3]]} · ${tb(m.c)}</small>${hp(m)}<small>HP ${m.hp}/${m.max}</small><small>✨ ${rdy?"READY":"●".repeat(W.ch)+"○".repeat(3-W.ch)}${W.buf>1?" · ⚔️ +"+Math.round((W.buf-1)*100)+"%":""}${W.guard?" · 🛡️×"+W.guard:""}${W.fort?" · 🧱×"+W.fort:""}</small></div></div>
+ <div class="lg">${W.log||""}</div>
+ <div class="qb"><div class="sub" style="margin:0 0 4px">Topic: ${TN[c.t]}${foc?" · <b>⭐ Focus!</b> "+m.c[2]+" deals +40% damage":""}</div><b>${rev?c.q:c.a}</b><div class="sub" style="margin:6px 0 0">${rev?"Which definition matches this term?":"Which term matches this?"}</div></div>
+ <div class="act"><button id="mA" class="${W.arm?"":"on"}" ${done?"disabled":""}>⚔️ Attack</button><button id="mS" class="${W.arm?"on":""}" ${rdy&&!done?"":"disabled"}>✨ Special</button><button id="mT" class="${W.tm?"on":""}" ${done?"disabled":""}>🔄 Team</button><button id="mR" ${done?"disabled":""}>🏳️ Run</button></div>
+ <div class="sub" style="margin:0 0 8px">✨ <b>${AB[m.c[0]][2]}</b>: ${MD[mv.k](mv.v)}. ${rdy?"Tap Special, then answer correctly to use it.":"Charges with each correct answer."}</div>
+ ${W.tm&&!done?`<div class="ans">${W.me.map((x,k)=>`<button data-sw="${k}" ${x.hp<=0||k===W.a?"disabled":""}>${x.c[1]} ${x.c[2]}<br><small>HP ${x.hp}/${x.max}</small></button>`).join("")}</div><div class="sub">Switching uses your turn.</div>`
+ :`<div class="ans">${o.map((x,k)=>`<button class="opt ${done&&W.sel!==null?(x===c?"ok":(W.sel===k?"no":"")):""}" data-k="${k}" ${done?"disabled":""}>${an(x)}</button>`).join("")}</div>`}`;
  if(done)return;
- $("mA").onclick=()=>{W.arm=false;drawB()};$("mS").onclick=()=>{W.arm=true;drawB()};
+ $("mA").onclick=()=>{W.arm=false;drawB()};$("mS").onclick=()=>{W.arm=true;drawB()};$("mT").onclick=()=>{W.tm=!W.tm;drawB()};$("mR").onclick=bflee;
  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>bans(+b.dataset.k));
  document.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>bsw(+b.dataset.sw))}
-function hitE(x){const m=W.me[W.a],n=W.en[W.e],d=Math.round(BATK(m.c)*W.buf*(1+Math.min(W.st-1,4)*.1)*x);n.hp=Math.max(0,n.hp-d);return m.c[2]+" hits "+n.c[2]+" for "+d+"."+(W.st>1?" 🔥 Streak bonus!":"")}
+function bflee(){if(!W||!confirm("Forfeit this battle? You won’t get any rewards."))return;const sc=W.sc;stopP();sc!==undefined?storyHome():arenaHome()}
+function hitE(x){const m=W.me[W.a],n=W.en[W.e],f=m.c[6]===W.cur.c.t?1.4:1,d=Math.round(BATK(m.c)*W.buf*(1+Math.min(W.st-1,4)*.1)*x*f);n.hp=Math.max(0,n.hp-d);W.fe=true;return m.c[2]+" hits "+n.c[2]+" for "+d+"."+(f>1?" ⭐ Focus!":"")+(W.st>1?" 🔥 Streak bonus!":"")}
 function eHit(f){const m=W.me[W.a],n=W.en[W.e];
  if(W.stun>0){W.stun--;return" 💫 "+n.c[2]+" is stunned and can’t attack!"}
  if(W.guard>0){W.guard--;return" 🛡️ Guard blocked "+n.c[2]+"’s attack!"}
- let d=Math.round(BATK(n.c)*[.9,1,1.5][W.d]*f);if(W.fort>0){W.fort--;d=Math.round(d/2)}
- m.hp=Math.max(0,m.hp-d);return" "+n.c[2]+" hits "+m.c[2]+" for "+d+"."}
+ let d=Math.round(BATK(n.c)*W.dm*f);if(W.fort>0){W.fort--;d=Math.round(d/2)}
+ m.hp=Math.max(0,m.hp-d);W.fp=true;return" "+n.c[2]+" hits "+m.c[2]+" for "+d+"."}
 function tEnd(L,slow){let over=0;const m=W.me[W.a];
  if(m.hp<=0){L+=" 💀 "+m.c[2]+" fainted!";const j=W.me.findIndex(x=>x.hp>0);if(j<0)over=1;else{W.a=j;W.st=0;L+=" "+W.me[j].c[2]+" steps in."}}
  W.log=L;drawB(true);W.to=setTimeout(over?()=>bfin(false):bq,over?1400:slow?2100:1500)}
-function bans(k){if(!W||W.lock)return;W.lock=true;W.sel=k;const {c,o}=W.cur,m=W.me[W.a],n=W.en[W.e],ok=o[k]===c;let L="";W.n++;
+function bans(k){if(!W||W.lock)return;W.lock=true;W.sel=k;W.fe=W.fp=false;const {c,o}=W.cur,m=W.me[W.a],n=W.en[W.e],ok=o[k]===c;let L="";W.n++;
  if(ok){W.ok++;W.st++;addXP(3);if(++S.prog>=5){S.prog=0;S.packs++;save()}
   if(W.arm&&W.ch>=3){const mv=mvOf(m.c);W.arm=false;W.ch=0;L="✨ "+m.c[2]+" uses "+AB[m.c[0]][2]+"! ";
    if(!m.c[5]){if(mv.k==="surge")W.buf+=.2;if(mv.k==="stun")W.stun=2;L+=hitE(mv.v)}
    else if(mv.k==="guard"){W.guard+=mv.v;L+="Guard up for "+mv.v+" attack"+(mv.v>1?"s":"")+"."}
-   else if(mv.k==="heal"){const h=Math.round(m.max*mv.v/100);m.hp=Math.min(m.max,m.hp+h);L+="Restored "+h+" HP."}
+   else if(mv.k==="heal"){const h=Math.round(m.max*mv.v/100*(m.c[6]===c.t?1.4:1));m.hp=Math.min(m.max,m.hp+h);L+="Restored "+h+" HP."}
    else if(mv.k==="fort"){W.fort=Math.max(W.fort,mv.v);L+="Damage taken is halved for "+mv.v+" attacks."}
    else{W.buf+=mv.v/100;L+="Attack up "+mv.v+"%!"}
   }else{W.ch=Math.min(3,W.ch+1);L="✅ Correct! "+hitE(1)}
@@ -495,13 +543,56 @@ function bans(k){if(!W||W.lock)return;W.lock=true;W.sel=k;const {c,o}=W.cur,m=W.
  if(n.hp<=0){L+=" 💥 "+n.c[2]+" fainted!";if(W.e+1>=W.en.length){W.log=L;drawB(true);W.to=setTimeout(()=>bfin(true),1400);return}W.e++;L+=" "+W.en[W.e].c[2]+" appears!"}
  else L+=eHit(ok?.4:1);
  tEnd(L,!ok)}
-function bsw(k){if(!W||W.lock||W.me[k].hp<=0||k===W.a)return;W.lock=true;const o=W.me[W.a];W.a=k;W.st=0;
+function bsw(k){if(!W||W.lock||W.me[k].hp<=0||k===W.a)return;W.lock=true;W.fe=W.fp=false;const o=W.me[W.a];W.a=k;W.st=0;
  tEnd("🔄 "+o.c[2]+" swaps out for "+W.me[k].c[2]+"."+eHit(1),false)}
-function bfin(win){const d=W.d,r=AR[d],first=win&&!S.arena[d],ok=W.ok,n=W.n,pk=first?r[2]:0;stopP();
+function bfin(win){if(W.sc!==undefined){const x=W;stopP();return storyEnd(win,x)}const d=W.d,r=AR[d],first=win&&!S.arena[d],ok=W.ok,n=W.n,pk=first?r[2]:0;stopP();
  if(win){S.arena[d]=(S.arena[d]||0)+1;S.packs+=pk;addC(r[0]);addXP(r[1])}else addC(10);
  app.innerHTML=`<div class="big">${win?"Victory! 🏆":"Defeated"}</div><div class="say">${win?`+${r[0]} Cache and +${r[1]} XP${pk?` and ${pk} free pack${pk>1?"s":""} for your first win`:""}.`:"Your team ran out of health. +10 Cache for trying."}<br>You answered ${ok} of ${n} questions correctly.</div>
  <div class="row"><button id="ag" class="on">Battle again</button><button id="bk">Back to arena</button></div>`;
  $("ag").onclick=()=>startBattle(d);$("bk").onclick=arenaHome}
+/* ===== Story mode ===== */
+const SP={you:["🧑‍💻","You"],n:["📖",""],apt:["👾","The APT Overlord"]};
+const STORY=[
+{t:"Know Your Enemy",l:"🏢 Cyber Operations Centre",p:1,en:["spam","phil","kai"],dm:.85,r:[60,60,1],
+ in:[["n","Netropolis, 9:00 a.m. Across the city, strange emails are landing in thousands of inboxes."],["chandra","Welcome to the Cyber Operations Centre, recruit. I’m Chief Chandra. Before you can defend this city, you need to know who is attacking it."],["you","Where do I start?"],["chandra","With a battle. Kai has been testing a hacking tool he doesn’t understand. Stop him!"],["kai","Hah! A rookie! I downloaded this tool last night. How hard can it be?"]],
+ out:[["kai","Okay, okay! I only wanted to see if it worked!"],["chandra","A script kiddie: unskilled, but still dangerous. Every attacker has a motive, whether money, revenge, politics or thrill. Spot the motive and you can predict the next move."]]},
+{t:"Cracks in the Wall",l:"🏭 Old Factory District",p:2,en:["bot","pete","olly"],dm:.9,r:[70,70,1],
+ in:[["n","The factory district runs on old machines that nobody has updated for years."],["chandra","Attackers need a way in. Out-of-date software, unlocked doors, careless staff: we call these vulnerabilities."],["pete","Oops, I propped the door open again. Anyone could walk in!"],["olly","And my software hasn’t been updated since before you were born."],["you","Then let’s close the gaps."]],
+ out:[["olly","Fine, fine. I’ll install the updates."],["chandra","Patch it, lock it, train people. A weakness you know about is a weakness you can fix."]]},
+{t:"The Day the Lights Went Out",l:"🌆 Downtown Power Grid",p:3,en:["worm","scar","hana"],dm:.95,r:[80,80,1],
+ in:[["n","The lights flicker. Trains stop. Hospital generators roar into life."],["chandra","An attack on the grid. This is what impact looks like: lost money, lost trust, even lost safety."],["scar","Send me your bank details and I’ll turn the lights back on. Promise!"],["hana","The city will hear our message tonight. Loudly."],["you","Not tonight."]],
+ out:[["hana","Fine. We made our point, but the city is damaged."],["chandra","Disruption, loss and safety risks: that is the cost of an incident, and it is why we prepare."]]},
+{t:"Fortress Netropolis",l:"🔒 Network Defence Hub",p:4,en:["honey","iris","penny"],dm:1,r:[90,90,1],
+ in:[["n","The city’s own defences are blinking red. Someone has taken control of them."],["chandra","The Overlord has hijacked our firewalls and sensors! We have to fight our own tools."],["iris","ALERT. ALERT. Everything is suspicious. Including you."],["penny","I was authorised to test this system. Now I’m testing you."],["you","Sorry about this, friends."]],
+ out:[["penny","Ow! The control chip is off. Thanks, I’ll be fine."],["chandra","Firewalls, encryption, backups, detection, testing. Good security layers many controls so no single failure sinks the ship."]]},
+{t:"Rules of the Game",l:"⚖️ Compliance Court",p:5,en:["alice","ben","nadia"],dm:1.05,r:[100,100,1],
+ in:[["n","In the court, a shadowy figure has been exploiting every loophole in the city’s rules."],["chandra","Nation State Nadia is slipping through gaps in our policies. Rules only protect us if they are well written and followed."],["ben","Rules? I use my own device for everything!"],["alice","Please read the Acceptable Use Policy before continuing."],["nadia","Policies can’t stop me. Try me."]],
+ out:[["nadia","Impressive. Most people never read the policy."],["chandra","Policies, the Computer Misuse Act, UK GDPR, ISO 27001: they set the standard everyone works to."]]},
+{t:"The Skills Gap",l:"🎓 Training Academy",p:6,en:["anya","colin","felix"],dm:1.15,r:[110,110,1],
+ in:[["n","The academy’s staff have fallen silent. Someone has corrupted the people we rely on most."],["chandra","Cyber security needs skilled people: analysts, engineers, testers, investigators. Without them, the best tools are useless."],["colin","I checked every box on my compliance sheet. Now I’m checking you."],["felix","The evidence says you’re about to lose."],["you","Let’s see about that."]],
+ out:[["felix","Case closed. The evidence says you win."],["chandra","Communication, teamwork and technical skill. Every role matters. Now, only the Overlord remains."]]},
+{t:"The APT Overlord",l:"👾 Shadow Net",p:0,en:["quinn","gideon","zara"],dm:1.35,r:[300,300,3],
+ in:[["n","At the heart of Shadow Net, a figure waits in a sea of glowing code."],["apt","So the little warden finally arrives. I am patient. I am persistent. I am everywhere."],["you","Then you know I’m not afraid of a long fight."],["chandra","Use everything you have learned: threats, weaknesses, impact, defences, policy, people. This is the final test!"],["apt","Show me everything you know."]],
+ out:[["apt","Impossible... how did you learn so much?"],["chandra","You studied. That is the real secret of cyber security. Netropolis is safe, thanks to you."],["n","THE END... for now."]]}];
+const spk=id=>SP[id]||(c=>[c[1],c[2]])(CH.find(x=>x[0]===id));
+function scene(L,loc,done){let i=0;const go=()=>{if(i>=L.length)return done();const [id,tx]=L[i++],[em,nm]=spk(id),cc=CH.find(x=>x[0]===id),last=i>=L.length;
+ app.innerHTML=`<div class="wt" style="font-size:1.05rem;text-align:center;padding:0 12px">${loc}</div>
+ <div class="av ${cc?"r"+cc[3]:""}" style="width:96px;height:96px;font-size:3.2rem;margin:0 auto 8px">${em}</div>
+ <div class="say" style="min-height:96px">${nm?"<b>"+nm+"</b><br>":""}${id==="n"?"<i>"+tx+"</i>":tx}</div>
+ <div class="row"><button id="sk">Skip scene ⏭</button><button id="nx" class="on">${last?"Continue ▶":"Next ▶"}</button></div><div class="sub" style="text-align:center">${i}/${L.length}</div>`;
+ $("nx").onclick=go;$("sk").onclick=()=>{i=L.length;go()}};go()}
+function storyHome(){stopP();const t=own();
+ app.innerHTML=`<div class="row"><button id="bk">← Back</button><button id="et">🧩 Team ${S.tm+1}: ${t.length?t.map(c=>c[1]).join(" "):"empty"}</button></div>
+ <p class="sub">Follow the story of Netropolis. Each chapter has a cutscene, then a battle with questions from that chapter’s topic. Clear a chapter to unlock the next.</p>
+ ${STORY.map((c,i)=>{const open=i<=S.story,done=i<S.story;return`<div class="bs ${done?"done":""} ${i===6?"fin":""} ${open?"":"lock"}" data-c="${i}"><div class="bem">${done?"✅":open?"📖":"🔒"}</div><div><b>Chapter ${i+1}: ${c.t}</b><div class="sub" style="margin:0">${c.l} · ${c.p?TN[c.p]:"All topics"}</div><div class="sub" style="margin:0">${done?"Replay reward: +15 Cache":"Reward: +"+c.r[0]+" Cache, +"+c.r[1]+" XP, +"+c.r[2]+" pack"+(c.r[2]>1?"s":"")}</div></div></div>`}).join("")}`;
+ $("bk").onclick=arenaHome;$("et").onclick=()=>teamsView();
+ document.querySelectorAll("[data-c]").forEach(el=>el.onclick=()=>{const i=+el.dataset.c;if(i>S.story)return;own().length?storyStart(i):teamsView("Build a team before you start the story.")})}
+function storyStart(i,skip){const c=STORY[i],go=()=>{tp=c.p;chips();startBattle(undefined,{en:c.en,dm:c.dm,sc:i})};skip?go():scene(c.in,c.l+" · "+c.t,go)}
+function storyEnd(win,x){const c=STORY[x.sc],first=win&&S.story<=x.sc;
+ if(!win){addC(10);app.innerHTML=`<div class="big">Defeated</div><div class="say">Your team ran out of health. Regroup, adjust your team or cover more topics for ⭐ Focus, then try again. +10 Cache for trying.</div><div class="row"><button id="ag" class="on">Try again</button><button id="bk">Back to story</button></div>`;$("ag").onclick=()=>storyStart(x.sc,true);$("bk").onclick=storyHome;return}
+ const rw=first?`+${c.r[0]} Cache, +${c.r[1]} XP and ${c.r[2]} free pack${c.r[2]>1?"s":""}`:"+15 Cache";
+ if(first){S.story=x.sc+1;S.packs+=c.r[2];addC(c.r[0]);addXP(c.r[1])}else addC(15);
+ scene(c.out,c.l+" · "+c.t,()=>{app.innerHTML=`<div class="big">${x.sc===6&&first?"🏆 Story complete! 🏆":"Chapter cleared! 🎉"}</div><div class="say">${rw}.<br>You answered ${x.ok} of ${x.n} questions correctly.</div><div class="row">${x.sc<6?`<button id="nc" class="on">Next chapter ▶</button>`:""}<button id="bk">Back to story</button></div>`;if($("nc"))$("nc").onclick=()=>storyStart(x.sc+1);$("bk").onclick=storyHome})}
 const sw=t=>{stopP();tab=t;["tf","tg","tb","tp","th","ta"].forEach(x=>$(x).className=x==="t"+t?"on":"");$("chips").style.display=t==="p"||t==="b"?"none":"flex";t==="f"?startF():t==="g"?startG():t==="b"?drawBoss():t==="h"?fishHome():t==="a"?arenaHome():drawP()};
 $("tf").onclick=()=>sw("f");$("tg").onclick=()=>sw("g");$("tb").onclick=()=>sw("b");$("tp").onclick=()=>sw("p");$("th").onclick=()=>sw("h");$("ta").onclick=()=>sw("a");
 
